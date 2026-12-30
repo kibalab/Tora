@@ -4,7 +4,9 @@ param(
     # Use binaries exported by the Linux job on the same commit.
     [switch]$UseLinuxArtifacts,
     # Hosted Windows runners have no interactive OpenGL session.
-    [switch]$Headless
+    [switch]$Headless,
+    # CI may build and test Windows while the independent Linux job runs.
+    [ValidateSet('All','Build','Package')][string]$Stage = 'All'
 )
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
@@ -50,19 +52,23 @@ try {
     if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version.' }
     $dest = "test-results/releases/$version"
 
-    rustup target add wasm32-unknown-unknown
-    $desktop = cargo tree --manifest-path $manifest -p tora-desktop --locked --edges normal --prefix none
-    if (!($desktop -match '^egui_glow v') -or !($desktop -match '^eframe v') -or
-        ($desktop -match '^(tauri|wry|webview2-com|webkit2gtk|cef) v')) {
-        throw 'Expected the native egui OpenGL renderer.'
+    if ($Stage -ne 'Package') {
+        rustup target add wasm32-unknown-unknown
+        $desktop = cargo tree --manifest-path $manifest -p tora-desktop --locked --edges normal --prefix none
+        if (!($desktop -match '^egui_glow v') -or !($desktop -match '^eframe v') -or
+            ($desktop -match '^(tauri|wry|webview2-com|webkit2gtk|cef) v')) {
+            throw 'Expected the native egui OpenGL renderer.'
+        }
+        cargo build --manifest-path $manifest --workspace --locked --release --bins
+        cargo build --manifest-path $manifest --locked --release --lib --target wasm32-unknown-unknown -p tora-studio -p tora-vscode
+        cargo test --manifest-path $manifest --workspace --locked --release
+        & "$release\tora-studio-build.exe"
+        $env:TORA_STUDIO = '1'
+        & $env:TORA_CLI build
+        cargo test --manifest-path $manifest -p tora-studio --release --locked --test browser --test search -- --ignored --test-threads=1
     }
-    cargo build --manifest-path $manifest --workspace --locked --release --bins
-    cargo build --manifest-path $manifest --locked --release --lib --target wasm32-unknown-unknown -p tora-studio -p tora-vscode
-    cargo test --manifest-path $manifest --workspace --locked --release
-    & "$release\tora-studio-build.exe"
+    if ($Stage -eq 'Build') { return }
     $env:TORA_STUDIO = '1'
-    & $env:TORA_CLI build
-    cargo test --manifest-path $manifest -p tora-studio --release --locked --test browser --test search -- --ignored --test-threads=1
     if (!$UseLinuxArtifacts) {
         docker build --platform linux/amd64 --target server-artifact --output type=local,dest=test-results/linux-rust .
     }

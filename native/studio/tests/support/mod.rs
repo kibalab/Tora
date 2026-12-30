@@ -236,8 +236,10 @@ impl Browser {
         let result = self.call("Page.navigate", json!({"url":url}));
         assert!(result.get("errorText").is_none(), "{result}");
         let started = Instant::now();
+        // The HTML parser reports "interactive" before deferred scripts install
+        // the reader's search handlers. Do not send the first shortcut then.
         let expr = format!(
-            "(() => {{const target = new URL({}); return location.origin === target.origin && location.pathname === target.pathname && document.readyState !== 'loading'}})()",
+            "(() => {{const target = new URL({}); return location.origin === target.origin && location.pathname === target.pathname && document.readyState === 'complete'}})()",
             json!(url)
         );
         loop {

@@ -61,7 +61,9 @@ fn rank_keyboard_mouse_and_ime() {
       key(document.body,'k',{ctrlKey:true})
       const input=$('.ks-dialog input[type=search]')
       const set=value=>{input.value=value;input.dispatchEvent(new Event('input'))}
-      check(count()===20 && $('.ks-caption [role=status]').innerText==='All pages','first batch')
+      check(input && document.activeElement===input,'Ctrl+K opens the search dialog')
+      check(count()===20,'first batch: expected 20 rows, got '+count())
+      check($('.ks-caption [role=status]').innerText==='All pages','initial search caption')
       check(!$('.ks-snippet,.ks-actions')&&!$('.ks-footer').getClientRects().length,'mobile density')
       check($('.ks-row').offsetHeight===44,'compact mobile browse target')
       check(document.activeElement===input && getComputedStyle($('.ks-bar > svg')).color!==getComputedStyle($('.ks-bar')).color,'search focus cue')
