@@ -3,7 +3,7 @@ id: apps
 order: 6
 group: Getting started
 description: Edit your wiki’s source files in Editor, serve the built site with Server, or bundle an offline manual with Reader.
-aliases: [offline, downloads, manual, distribution, Windows, Linux, reader, editor, project ZIP, Rust, GPU]
+aliases: [offline, downloads, manual, distribution, Windows, Linux, macOS, reader, editor, project ZIP, Rust, GPU]
 ---
 
 # Use the Tora apps and server
@@ -12,9 +12,11 @@ aliases: [offline, downloads, manual, distribution, Windows, Linux, reader, edit
 
 | Task | Download | Platform |
 | --- | --- | --- |
-| Edit Markdown in your project folder | Tora Editor | Windows x64 |
+| Edit Markdown in your project folder | Tora Editor | Windows x64 · Linux x64 and macOS arm64 (experimental) |
 | Build a wiki with the CLI or serve a static site | Tora Server | Windows x64 and Linux x64 |
-| Read and distribute an offline manual | Tora Reader | Windows x64 |
+| Read and distribute an offline manual | Tora Reader | Windows x64 · Linux x64 and macOS arm64 (experimental) |
+
+For Linux or Apple Silicon, download the matching `tar.gz` from the [release](https://github.com/kibalab/Tora/releases/tag/v0.15.0). Extract it and run `./tora-reader` or `./tora-editor` in the extracted directory. Linux requires OpenGL and either X11 or Wayland. The macOS executables are unsigned and have not been notarized.
 
 To try Tora without installing anything, [open Studio in your browser](./studio.md). To edit files on your computer, use [Editor](#editor) or the [local web editor](./editor.md#open).
 

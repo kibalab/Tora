@@ -3,7 +3,7 @@ id: apps
 order: 6
 group: 시작하기
 description: Editor로 위키 원본을 편집하고 Server로 빌드한 사이트를 엽니다. 오프라인 설명서는 Reader에 담아 전달할 수 있습니다.
-aliases: [오프라인, 다운로드, 설명서, 배포, Windows, Linux, 리더, 편집기, 프로젝트 ZIP, Rust, GPU]
+aliases: [오프라인, 다운로드, 설명서, 배포, Windows, Linux, macOS, 리더, 편집기, 프로젝트 ZIP, Rust, GPU]
 ---
 
 # Tora 앱과 서버 사용하기
@@ -12,9 +12,11 @@ aliases: [오프라인, 다운로드, 설명서, 배포, Windows, Linux, 리더,
 
 | 하고 싶은 일 | 받을 파일 | 실행 환경 |
 | --- | --- | --- |
-| 위키 원본 폴더를 열어 Markdown 편집하기 | Tora Editor | Windows x64 |
+| 위키 원본 폴더를 열어 Markdown 편집하기 | Tora Editor | Windows x64 · Linux x64 · macOS arm64 (실험판) |
 | CLI로 위키 빌드 또는 정적 사이트 제공 | Tora Server | Windows x64, Linux x64 |
-| 설명서를 오프라인으로 읽고 배포하기 | Tora Reader | Windows x64 |
+| 설명서를 오프라인으로 읽고 배포하기 | Tora Reader | Windows x64 · Linux x64 · macOS arm64 (실험판) |
+
+Linux와 Apple Silicon용 앱은 [릴리스](https://github.com/kibalab/Tora/releases/tag/v0.15.0)에서 `tar.gz`를 받아 압축을 푸세요. 풀린 폴더에서 `./tora-reader` 또는 `./tora-editor`를 실행합니다. Linux에서는 OpenGL과 X11 또는 Wayland, 한글 글꼴이 필요합니다. macOS 실행 파일은 서명과 공증을 거치지 않았습니다.
 
 설치 없이 위키를 만들어 보려면 [브라우저에서 Studio](./studio.md)를 여세요. 컴퓨터에 있는 원본은 [Editor](#editor)나 [로컬 웹 편집기](./editor.md#open)에서 직접 편집할 수 있습니다.
 

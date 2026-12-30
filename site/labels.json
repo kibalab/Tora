@@ -78,7 +78,7 @@
     "最初の公開ベータ版です。ブラウザーで Web エディターを使うか、OS に合ったアプリとコマンドラインツールをインストールできます。"
   ],
   "apps": ["Windows x64 · Server는 Linux x64 포함", "Windows x64 · Server also includes Linux x64", "Windows x64 · Server は Linux x64 版も同梱"],
-  "archives": ["Windows x64 · Linux x64 · VSIX 확장", "Windows x64 · Linux x64 · VSIX extension", "Windows x64 · Linux x64 · VSIX 拡張機能"],
+  "archives": ["Windows x64 · Linux x64 · macOS arm64 · VSIX 확장", "Windows x64 · Linux x64 · macOS arm64 · VSIX extension", "Windows x64 · Linux x64 · macOS arm64 · VSIX 拡張機能"],
   "installVsix": ["VS Code 확장 설치", "Install the VS Code extension", "VS Code 拡張機能のインストール"],
   "reader": ["Reader에 설명서 담기", "Bundle a manual with Reader", "Reader にマニュアルを同梱"],
   "layoutTitle": ["문서 레이아웃과 탐색", "Document layout and navigation", "ドキュメントのレイアウトとナビゲーション"],

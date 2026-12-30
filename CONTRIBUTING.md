@@ -43,6 +43,6 @@ The website in `site/` is separate from the wiki engine. Build the guide with en
 
 Describe the use case, what changed and how to reproduce it. Add a focused test. For UI changes check the narrow layout at 320px, keyboard focus, reduced motion, and both themes. Keep a single-language site free of language menus. Check the fallback when scripts are disabled. For changes to public links, compare `pages.json`, `help-map.json`, redirects and the generated search index.
 
-Use a feature branch and a pull request. CI verifies changes without publishing them. Maintainers publish a reviewed commit by matching the workspace version and guide edition, updating the change log, running the native release checks, then tagging the same commit. A tag of the form `vX.Y.Z` runs a separate release workflow.
+Use a feature branch and a pull request. CI verifies changes without publishing them. Maintainers publish a reviewed commit by matching the workspace version and guide edition, updating the change log, running the native release checks, then tagging the same commit. Wait for a green push build on `main` before creating the `vX.Y.Z` tag. Within seven days the release job can publish those exact archives from the successful run. The optional container job requires `TORA_PUBLISH_GHCR=true` before the main build and a tag within two days. If the artifacts expire, rerun the original push build before tagging.
 
 Use **Tora** in product copy, **Toramaki** for the full name, **TORA** in the wordmark and `tora` in commands. See [distribution notes](NOTICE.md).

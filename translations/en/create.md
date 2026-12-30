@@ -29,10 +29,11 @@ Set up the [Tora CLI](./cli.md#install) and open a terminal in the parent folder
 2. Enter the new project folder, site name, and default language. Press Enter to accept a value in brackets.
 3. Review the paths and press Enter. Enter `n` to cancel without creating any files.
 
-For example, choose **Desktop app** (데스크톱 앱) and accept the other defaults. Tora creates two files.
+For example, choose **Desktop app** (데스크톱 앱) and accept the other defaults. The new project includes a `.gitignore` that excludes the `/dist/` build output from Git.
 
 ```text
 manual/
+├── .gitignore
 ├── tora.yml
 └── docs/
     └── index.md

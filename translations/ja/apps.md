@@ -3,7 +3,7 @@ id: apps
 order: 6
 group: はじめに
 description: Editor で Wiki の原稿を編集し、Server でビルド済みのサイトを配信します。オフラインの説明書は Reader に同梱できます。
-aliases: [オフライン, ダウンロード, 説明書, 配布, Windows, Linux, リーダー, エディター, プロジェクト ZIP, Rust, GPU]
+aliases: [オフライン, ダウンロード, 説明書, 配布, Windows, Linux, macOS, リーダー, エディター, プロジェクト ZIP, Rust, GPU]
 ---
 
 # Tora のアプリとサーバーを使う
@@ -12,9 +12,11 @@ aliases: [オフライン, ダウンロード, 説明書, 配布, Windows, Linux
 
 | 目的 | ダウンロードするもの | 実行環境 |
 | --- | --- | --- |
-| プロジェクト内の Markdown を編集する | Tora Editor | Windows x64 |
+| プロジェクト内の Markdown を編集する | Tora Editor | Windows x64 · Linux x64・macOS arm64（試験版） |
 | CLI で Wiki をビルドする、静的サイトを配信する | Tora Server | Windows x64、Linux x64 |
-| オフラインの説明書を読む・配布する | Tora Reader | Windows x64 |
+| オフラインの説明書を読む・配布する | Tora Reader | Windows x64 · Linux x64・macOS arm64（試験版） |
+
+Linux と Apple Silicon 向けのアプリは[リリース](https://github.com/kibalab/Tora/releases/tag/v0.15.0)から `tar.gz` を取得し、展開したフォルダーで `./tora-reader` または `./tora-editor` を実行します。Linux では OpenGL と X11 または Wayland、日本語フォントが必要です。macOS 版の実行ファイルは未署名・未公証です。
 
 インストールせずに試すには [ブラウザーで Studio を開きます](./studio.md)。手元の原稿は [Editor](#editor) または [ローカル Web エディター](./editor.md#open) で直接編集できます。
 

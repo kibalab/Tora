@@ -5,7 +5,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_call:
 
 permissions:
   contents: read
@@ -25,17 +24,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check workspace version and release tag
+      - name: Check workspace version
         id: version
         shell: bash
         run: |
           version=$(cargo metadata --manifest-path native/Cargo.toml --locked --no-deps --format-version 1 |
             jq -er '[.packages[].version] | unique | select(length == 1) | .[0]')
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          if [[ $GITHUB_REF_TYPE == tag && $GITHUB_REF_NAME != "v$version" ]]; then
-            echo "::error::Release tag must match workspace version v$version"
-            exit 1
-          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - run: cargo fmt --manifest-path native/Cargo.toml --all --check
       - name: Run the verified Docker build and test the self-hosted server
@@ -58,11 +53,11 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Export the tested image for the tag workflow
-        if: github.event_name == 'push' && github.ref_type == 'tag' && vars.TORA_PUBLISH_GHCR == 'true'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.TORA_PUBLISH_GHCR == 'true'
         shell: bash
         run: docker save tora:verified | gzip > test-results/standalone.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: github.event_name == 'push' && github.ref_type == 'tag' && vars.TORA_PUBLISH_GHCR == 'true'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.TORA_PUBLISH_GHCR == 'true'
         with:
           name: standalone
           path: test-results/standalone.tar.gz
