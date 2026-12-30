@@ -15,7 +15,11 @@ use tora_core::{compile, Files};
 
 fn site() -> (tempfile::TempDir, Server) {
     let root = tempfile::tempdir().unwrap();
-    fs::write(root.path().join("index.html"), "<h1>Guide</h1>").unwrap();
+    fs::write(
+        root.path().join("index.html"),
+        r#"<link rel="icon" href="data:,"><h1>Guide</h1>"#,
+    )
+    .unwrap();
     let studio = env::var_os("TORA_STUDIO_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../test-results/studio"));

@@ -184,8 +184,9 @@ impl Browser {
                     .errors
                     .push(event["params"]["exceptionDetails"].to_string()),
                 Some("Log.entryAdded") if event["params"]["entry"]["level"] == "error" => {
+                    let entry = &event["params"]["entry"];
                     self.errors
-                        .push(event["params"]["entry"]["text"].to_string());
+                        .push(format!("{} {}", entry["url"], entry["text"]));
                 }
                 Some("Network.requestWillBeSent") => {
                     let request = &event["params"]["request"];

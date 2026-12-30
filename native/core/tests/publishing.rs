@@ -20,6 +20,16 @@ fn fixture(settings: &str) -> Files {
     files
 }
 
+#[test]
+fn unbranded_wiki_avoids_origin_icon_request() {
+    for (settings, blank) in [("locale: en", true), ("locale: en\nlogo: tora", false)] {
+        let output = compile(&fixture(settings), &Options::default()).unwrap();
+        let html = std::str::from_utf8(&output.files["index.html"]).unwrap();
+        assert_eq!(html.matches(r#"<link rel="icon""#).count(), 1);
+        assert_eq!(html.contains(r#"href="data:,""#), blank);
+    }
+}
+
 fn graph(html: &str) -> Value {
     let body = html
         .split_once(r#"<script type="application/ld+json">"#)

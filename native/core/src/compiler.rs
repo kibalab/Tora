@@ -289,7 +289,8 @@ impl Context<'_> {
                     String::new()
                 };
                 let icon = if favicon.is_empty() {
-                    String::new()
+                    // A wiki on a subpath must not request the host's /favicon.ico.
+                    r#"<link rel="icon" href="data:,">"#.to_owned()
                 } else {
                     format!(r#"<link rel="icon" href="{base}{favicon}">"#)
                 };
