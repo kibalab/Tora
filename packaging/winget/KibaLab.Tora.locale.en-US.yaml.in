@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: KibaLab.Tora
+PackageVersion: $version
+PackageLocale: en-US
+Publisher: KIBA_Labs
+PublisherUrl: https://github.com/kibalab
+PublisherSupportUrl: https://github.com/kibalab/Tora/issues
+PackageName: Tora CLI
+PackageUrl: https://tora.kiba.red/
+License: MIT
+LicenseUrl: https://github.com/kibalab/Tora/blob/v$version/LICENSE
+ShortDescription: Build searchable documentation sites and offline help from Markdown.
+ReleaseNotesUrl: https://github.com/kibalab/Tora/releases/tag/v$version
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

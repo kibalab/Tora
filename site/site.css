@@ -1,0 +1,219 @@
+/* Tora's reader palette, type and theme preference apply across the site. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #11141a);
+  --ink: light-dark(#18191c, #ecf0f6);
+  --sub: light-dark(#5f626b, #abb6c8);
+  --line: light-dark(#e7e8eb, #303541);
+  --soft: light-dark(#f6f7f9, #1b1f28);
+  --tone: light-dark(#2059ba, #a3c1ff);
+  --on-tone: light-dark(#fff, #0b2753);
+  --tint: color-mix(in srgb, var(--tone) 9%, var(--bg));
+  --kd-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  color: var(--ink);
+  background: var(--bg);
+  font: 100%/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+@supports not (color: light-dark(white,black)) {
+  :root {
+    color-scheme: light;
+    --bg: #fff; --ink: #18191c; --sub: #5f626b; --line: #e7e8eb;
+    --soft: #f6f7f9; --tone: #2059ba; --on-tone: #fff; --tint: #edf3fc;
+  }
+  :root[data-theme=dark] {
+    --bg: #11141a; --ink: #ecf0f6; --sub: #abb6c8; --line: #303541;
+    --soft: #1b1f28; --tone: #a3c1ff; --on-tone: #0b2753; --tint: #202b40;
+  }
+}
+:lang(ja) { word-break: normal; line-break: strict }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, p, pre, h1, h2, h3 { margin: 0 }
+body { min-height: 100svh; display: flex; flex-direction: column }
+main { flex: 1 }
+main:focus { outline: none }
+:where(a,button,summary):focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; border-radius: 4px }
+:where(button, input, textarea, select) { font: inherit; color: inherit }
+button, summary { background: none; border: none; padding: 0; cursor: pointer; touch-action: manipulation }
+a { text-decoration: none; color: inherit }
+a:hover, button:hover, summary:hover, [aria-current=page]:not(.brand) { color: var(--tone) }
+button svg, a:not(.brand) svg, summary svg, .preview svg {
+  fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;
+  flex-shrink: 0;
+}
+p { color: var(--sub) }
+h1, h2, h3 { line-height: 1.32; letter-spacing: -.035em }
+h1 { font-size: clamp(1.875rem, 4vw, 2.25rem) }
+h2 { font-size: 1.375rem }
+h3 { font-size: 1.125rem }
+code, pre { font-family: var(--kd-mono); word-break: normal }
+[id] { scroll-margin-top: 16px }
+.wrap { width: min(100%, 69rem); margin-inline: auto; padding-inline: 32px }
+.skip { position: fixed; left: 12px; top: 12px; background: var(--bg); padding: 8px; z-index: 10; transform: translateY(-200%) }
+.skip:focus { transform: none }
+header { border-bottom: 1px solid var(--line) }
+.bar, .bar nav, .tools, summary, .menu :is(a,button), .studio, footer > div, .actions, .actions a,
+.product, .version, .preview-bar, .preview a, .options, output, .links, .heading, .heading a, .page-title, .more {
+  display: flex; align-items: center; gap: 8px;
+}
+.bar { min-height: 72px; gap: 40px; font-size: .9375rem; font-weight: 550 }
+.brand { color: var(--ink); display: block }
+.brand svg { display: block; width: 4.5rem; height: auto }
+.bar nav { gap: 24px }
+.bar nav a { display: flex; align-items: center; min-height: 44px }
+.tools { gap: 4px; margin-left: auto }
+details { position: relative; color: var(--sub) }
+summary { list-style: none; min-height: 40px; padding: 8px; gap: 4px; justify-content: center; min-width: 40px; border-radius: 8px }
+summary::-webkit-details-marker { display: none }
+summary span { text-transform: uppercase; font-size: .8125rem }
+summary svg:nth-child(3) { width: 14px }
+summary:hover, details[open] summary, .menu :is(a,button):hover { background: var(--soft) }
+.menu {
+  position: absolute; z-index: 2; top: calc(100% + 4px); right: 0; min-width: 9rem;
+  padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+  box-shadow: 0 8px 32px #0a1b3314; font-size: .875rem; color: var(--ink);
+}
+.menu a, .menu button { width: 100%; padding: 8px 12px; border-radius: 8px; min-height: 40px; text-align: start }
+.menu [aria-current], .menu [aria-pressed=true] { color: var(--tone); background: var(--tint); font-weight: 650 }
+.studio, .secondary, .primary {
+  padding: 8px 16px; min-height: 44px; border-radius: 8px; font-size: .9375rem;
+  font-weight: 600; justify-content: center; border: 1px solid var(--line);
+}
+.studio { min-height: 40px; margin-left: 8px; padding: 4px 12px; font-size: .875rem }
+.studio:hover, .secondary:hover { background: var(--soft); color: var(--ink) }
+.primary, .primary:hover { background: var(--tone); color: var(--on-tone); border-color: transparent }
+.primary:hover { filter: brightness(1.08) }
+footer { border-top: 1px solid var(--line); margin-top: 16px }
+footer > div { gap: 24px; min-height: 80px; color: var(--sub); font-size: .875rem }
+footer a:first-child { margin-right: auto; font-weight: 650 }
+footer span, .release h2 span { margin-left: 4px; color: var(--sub); font: .8125rem var(--kd-mono) }
+
+.intro, .start, .demo, .release { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 48px; align-items: center }
+.intro { padding-block: 48px }
+.product { gap: 16px; flex-wrap: wrap }
+.product h1 { font-size: clamp(2.5rem, 5vw, 3.25rem); line-height: 1.16; letter-spacing: -.05em }
+.version { font-size: .875rem; font-weight: 550; gap: 4px; color: var(--sub); margin-top: 8px }
+.version svg, .preview a svg, .heading svg, .more svg { width: 16px }
+.intro p { font-size: 1.125rem; line-height: 1.65; letter-spacing: -.012em; margin-top: 16px; text-wrap: pretty }
+.actions { margin-top: 24px; flex-wrap: wrap }
+.preview { border: 1px solid var(--line); border-radius: 12px; min-width: 0 }
+.preview-bar { padding: 12px 16px; color: var(--sub); font-size: .8125rem; background: var(--soft); border-radius: 12px 12px 0 0 }
+.preview-bar a { margin-left: auto; gap: 4px; color: var(--tone); font-weight: 550 }
+.preview-body { padding: 24px }
+.preview-body h2 { font-size: 1.125rem; margin-bottom: 16px }
+.options { gap: 4px; flex-wrap: wrap }
+.options button { font-size: .875rem; font-weight: 550; padding: 4px 12px; min-height: 36px; border-radius: 8px; color: var(--sub) }
+.options button:hover { color: var(--tone) }
+.options button[aria-pressed=true] { color: var(--tone); background: var(--tint) }
+.preview .options { display: inline-flex; background: var(--soft); padding: 4px; border-radius: 8px; margin: 0 4px 8px 0 }
+.preview .options button { min-height: 32px; border-radius: 6px }
+.preview .options [aria-pressed=true] { background: var(--bg); box-shadow: 0 1px 4px #0a1b331a }
+output { gap: 12px; font-size: .9375rem }
+.preview output { flex-wrap: wrap; gap: 4px 12px; padding: 12px 0 0; border-top: 1px solid var(--line); margin-top: 8px }
+.preview output span { color: var(--sub); font-size: .8125rem }
+.start, .examples, .demo, .release { border-top: 1px solid var(--line); padding-block: 32px }
+.start p, .demo p, .release h3 + p { margin-top: 8px }
+.links { flex-wrap: wrap; gap: 4px 16px; margin-top: 12px }
+.links a, .heading a, .more { color: var(--tone); font-size: .9rem; font-weight: 550 }
+.links a:hover, .heading a:hover, .more:hover, .preview a:hover { text-decoration: underline; text-underline-offset: 3px }
+.commands { position: relative; background: var(--soft); border-radius: 12px; padding: 12px }
+.commands .options { margin-right: 40px; gap: 0 }
+.commands .options button { padding-inline: 8px }
+.commands pre { padding: 12px 8px; white-space: pre-wrap; font: .875rem/1.9 var(--kd-mono) }
+.commands code > span { display: inline-block }
+.copy { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; color: var(--sub) }
+.copy span:not(:empty) {
+  position: absolute; top: 100%; right: 0; width: max-content; max-width: 12rem; padding: 4px 8px;
+  font-size: .8125rem; background: var(--ink); color: var(--bg); border-radius: 6px;
+}
+.heading, .page-title { justify-content: space-between }
+.directory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px }
+.directory a, .artifacts a { display: flex; gap: 12px; padding-block: 8px; align-items: center; color: var(--sub); font-size: .875rem }
+.directory a svg:first-child, .artifacts svg:first-child { width: 22px; height: 22px; color: var(--tone) }
+.directory a svg:last-child, .artifacts svg:last-child { margin-left: auto }
+.directory strong, .artifacts strong { display: block; color: var(--ink); font-size: 1rem; font-weight: 650 }
+:is(.directory, .artifacts) a:hover :is(strong, svg) { color: var(--tone) }
+.page-title { gap: 16px; flex-wrap: wrap; padding: 40px 0 24px }
+.page-title .links { margin-top: 0 }
+.demo, .release { align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) }
+.demo > div:first-child { position: sticky; top: 24px }
+.demo .more, .release .more { margin-top: 12px; width: fit-content }
+.demo .prose :is(.tc-panel,.ka-demo) { margin: 0 }
+.demo .tc-panel canvas { max-width: 25rem }
+.demo .tc-control :is(input[type=range],input[type=checkbox]) { cursor: pointer }
+.demo .tc-control output { min-width: 3ch }
+.demo pre { word-break: normal }
+.release h2 span { display: block; margin: 8px 0 0; font-family: inherit; font-size: .9375rem }
+.release p { max-width: 44rem }
+.artifacts { padding: 4px 16px; border: 1px solid var(--line); border-radius: 12px; margin-block: 16px }
+.artifacts a { padding: 12px 0 }
+.artifacts a + a { border-top: 1px solid var(--line) }
+@media (max-width: 60rem) {
+  .bar { gap: 24px }
+  .bar nav { gap: 16px; font-size: .875rem }
+  .intro, .start, .demo, .release { gap: 24px }
+  .intro { padding-block: 32px }
+  .directory { gap: 16px }
+  .directory a svg:last-child { display: none }
+}
+@media (max-width: 56rem) {
+  .wrap { padding-inline: 24px }
+  .bar { flex-wrap: wrap; gap: 0; padding-top: 8px }
+  .bar nav { order: 3; width: 100%; gap: 0 24px; flex-wrap: wrap }
+  .bar nav a { min-height: 44px }
+  .demo { grid-template-columns: minmax(0, 1fr); gap: 16px }
+  .demo > div:first-child { position: static }
+  .preview-body { padding: 16px }
+  .directory a { align-items: flex-start }
+  .directory a svg:first-child { margin-top: 4px }
+}
+@media (max-width: 46rem) {
+  .wrap { padding-inline: 20px }
+  .intro, .start, .release, .directory { grid-template-columns: minmax(0, 1fr); gap: 16px }
+  .intro { gap: 24px }
+  .intro p { margin-top: 12px; font-size: 1rem }
+  .actions { margin-top: 16px }
+  .product { gap: 12px }
+  .directory { gap: 0; margin-top: 8px }
+  .directory a { padding-block: 12px; align-items: center }
+  .directory a svg:first-child { margin-top: 0 }
+  .directory a svg:last-child { display: block }
+  .start, .examples, .demo, .release { padding-block: 24px }
+  .page-title { padding-block: 24px; gap: 12px }
+  .release h2 span { display: inline; margin-left: 8px }
+  footer > div { min-height: 64px; gap: 16px; flex-wrap: wrap; padding-block: 12px }
+}
+@media (max-width: 31rem) {
+  .wrap { padding-inline: 16px }
+  .bar nav { justify-content: space-between; font-size: .8125rem; gap: 0 8px }
+  .brand svg { width: 3.75rem }
+  .studio { padding-inline: 8px; margin-left: 0; gap: 4px; font-size: .8125rem }
+  summary { padding-inline: 4px }
+  summary svg:nth-child(3) { display: none }
+  .commands { padding: 8px }
+  .commands .options button { padding-inline: 8px; font-size: .8125rem }
+  .copy { top: 6px }
+  .preview-bar { padding-inline: 12px }
+  .preview .options button { padding-inline: 8px }
+  .intro .actions a { padding-inline: 12px }
+  .menu { min-width: 8rem }
+  .languages { right: -40px }
+  :lang(ja) .bar nav { font-size: .75rem }
+}
+@media (max-width: 23rem) {
+  .studio svg, .preview-bar > svg { display: none }
+  .bar nav { font-size: .75rem }
+  :lang(ja) .bar nav { display: grid; grid-template-columns: 1fr 1fr; font-size: .8125rem }
+  .intro .actions a { font-size: .8125rem; padding-inline: 8px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .directory a svg:last-child, .artifacts a svg:last-child { transition: transform .16s ease }
+  .directory a:hover svg:last-child, .artifacts a:hover svg:last-child { transform: translateX(3px) }
+  a, button, summary { transition: color .16s, background-color .16s, filter .16s }
+}

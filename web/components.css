@@ -1,0 +1,57 @@
+.prose .tc-panel {
+  margin: 1rem 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.tc-panel [hidden] { display: none !important }
+.tc-tabs, .tc-control, .tc-panel .tc-actions {
+  display: flex; align-items: center; gap: 6px;
+}
+.tc-panel > dl { display: grid; grid-template-columns: 2fr 3fr; gap: 6px 12px; margin: 4px 8px }
+.tc-panel > dl dd { margin: 0 }
+.tc-panel small { display: block; color: var(--sub); font-weight: normal; margin-top: .1rem; font-size: .79rem }
+.tc-panel button, .tc-control :is(input:not([type=range],[type=checkbox]),select) {
+  font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+  padding: 5px 10px; border-radius: 7px; min-width: 0; box-sizing: border-box;
+}
+.tc-panel button { cursor: pointer; font-size: .84rem; font-weight: 550 }
+.tc-panel button:hover, .tc-panel button[aria-pressed=true] { color: var(--tone); background: var(--tint) }
+.tc-panel button:focus-visible, .tc-panel input:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px }
+.tc-tabs { padding: 4px; margin: -4px -4px 2px; overflow-x: auto }
+.tc-tabs button { border-color: transparent; white-space: nowrap }
+.tc-fields { overflow: auto }
+.tc-row, .tc-results > div {
+  display:grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center; gap: 12px; padding: 5px 8px; border-radius: 6px
+}
+.tc-row[data-focus] { background: var(--tint) }
+.tc-row[data-focus] + .tc-row[data-focus] { margin-top: 2px }
+.tc-control { min-width: 0 }
+.tc-control :is(input, select) { accent-color: var(--tone); min-width: 0; max-width: 100%; margin: 0 }
+.tc-control input:not([type=checkbox]), .tc-control select { width: 100%; flex: 1 }
+.tc-control input[type=checkbox] { width: 17px; height: 17px }
+.tc-panel output { font-family: var(--kd-mono); color: var(--tone) }
+.tc-panel .tc-actions { flex-wrap: wrap; padding: 5px 8px; margin: 0 }
+.tc-panel canvas { display: block; width: min(100%, 640px); margin: 0 auto; color: var(--tone) }
+.tc-description, .tc-feedback:not(:empty), .tc-results > output:not(:empty) {
+  display: block; padding: 4px 8px; font-size: .85rem;
+}
+.tc-feedback, .tc-description { color: var(--sub) }
+.tc-results > output:empty { display: none }
+@container (max-width: 420px) {
+  .tc-row:has(input[type=text]) { grid-template-columns: minmax(0,1fr); gap: 4px }
+  .tc-panel .tc-actions button { flex: 1 1 auto }
+}
+@container (max-width: 230px) {
+  .tc-row, .tc-results > div { grid-template-columns: minmax(0,1fr); gap: 4px }
+}
+@media(prefers-reduced-motion: no-preference) {
+  .tc-row,.tc-panel button { transition: background-color .16s ease, color .16s ease }
+}

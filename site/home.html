@@ -1,0 +1,60 @@
+<section class="intro">
+  <div>
+    <div class="product">
+      <h1>Tora</h1>
+      <a class="version" href="{{base}}releases/">v{{version}} · Public Beta {{icon.right}}</a>
+    </div>
+    <p>{{home.description}}</p>
+    <div class="actions">
+      <a class="primary" href="{{docs}}">{{guide}}{{icon.right}}</a>
+      <a class="secondary" href="{{downloads}}">{{icon.download}}{{download}}</a>
+    </div>
+  </div>
+  <section class="preview" aria-label="{{conditional}}">
+    <div class="preview-bar">{{icon.file}}<code>docs/choices.md</code><a href="{{docs}}choices/#installer" data-choice-link>{{example}}{{icon.right}}</a></div>
+    <div class="preview-body">
+      <h2>{{installer}}</h2>
+      <div class="options" role="group" aria-label="{{os}}" hidden>
+        <button data-os="windows" aria-pressed="true">Windows</button>
+        <button data-os="macos" aria-pressed="false">macOS</button>
+      </div>
+      <div class="options" role="group" aria-label="{{cpu}}" hidden>
+        <button data-cpu="x64" aria-pressed="true">x64</button>
+        <button data-cpu="arm64" aria-pressed="false">ARM64</button>
+      </div>
+      <output><span>{{filename}}</span><code>Photo-Windows-x64.msi</code></output>
+    </div>
+  </section>
+</section>
+<section class="start">
+  <div>
+    <h2>{{quickstart}}</h2>
+    <p>{{setup}}</p>
+    <div class="links">
+      <a href="{{docs}}cli/#install">{{installCli}}</a>
+      <a href="{{docs}}create/#templates">{{templates}}</a>
+      <a href="{{docs}}create/#import">{{import}}</a>
+    </div>
+  </div>
+  <div class="commands">
+    <div class="options" role="group" aria-label="{{templates}}" hidden>
+      <button data-template="desktop" aria-pressed="true">{{desktop}}</button>
+      <button data-template="game" aria-pressed="false">{{game}}</button>
+      <button data-template="sdk" aria-pressed="false">SDK</button>
+    </div>
+    <button class="copy" aria-label="{{copy}}" title="{{copy}}" data-done="{{copied}}" data-manual="{{manual}}" hidden>{{icon.copy}}<span aria-live="polite"></span></button>
+    <pre><code>tora create manual <span>--template <span data-selected>desktop</span></span> <span>--locale {{lang}}</span>
+tora edit manual</code></pre>
+  </div>
+</section>
+<section class="examples">
+  <div class="heading">
+    <h2>{{showcase}}</h2>
+    <a href="{{base}}showcase/">{{viewAll}}{{icon.right}}</a>
+  </div>
+  <div class="directory">
+    <a href="{{base}}showcase/#projection">{{icon.expand}}<span><strong>{{projectionTitle}}</strong>{{projectionShort}}</span>{{icon.right}}</a>
+    <a href="{{base}}showcase/#api">{{icon.link}}<span><strong>{{apiTitle}}</strong>{{apiShort}}</span>{{icon.right}}</a>
+    <a href="{{docs}}diagrams/#flowchart">{{icon.diagram}}<span><strong>{{flowTitle}}</strong>{{flowShort}}</span>{{icon.right}}</a>
+  </div>
+</section>

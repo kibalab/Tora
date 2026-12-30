@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'kibalab/Tora' && github.event.created && !github.event.deleted && !github.event.forced
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish the verified GitHub release
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: assets
+      - run: cd assets && sha256sum --strict --check SHA256SUMS
+      - name: Confirm the tag still points to this commit and create the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          commit=$(gh api --method GET "repos/$GH_REPO/commits" -f sha="$GITHUB_REF" -F per_page=1 --jq '.[0].sha')
+          [[ $commit == "$GITHUB_SHA" ]]
+          flags=()
+          if [[ $GITHUB_REF_NAME == v0.15.0 ]]; then
+            flags+=(--prerelease --latest=false --notes "Tora v0.15.0 public beta.")
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "Tora $GITHUB_REF_NAME" "${flags[@]}" assets/*
+
+  container:
+    name: Publish the verified self-hosted image
+    if: vars.TORA_PUBLISH_GHCR == 'true'
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: standalone
+      - run: docker load --input standalone.tar.gz
+      - name: Push only the versioned tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME#v}"
+          docker tag tora:verified "$image"
+          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"

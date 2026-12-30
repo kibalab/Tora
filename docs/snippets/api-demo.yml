@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: Notes
+  version: "1.0"
+paths:
+  /projects/{project}/notes:
+    parameters:
+      - name: project
+        in: path
+        description: 메모를 추가할 프로젝트 이름
+        required: true
+        schema: { type: string, example: capture }
+    post:
+      operationId: addNote
+      summary: 프로젝트에 메모 추가
+      parameters:
+        - name: notify
+          in: query
+          description: 팀에 알림 보내기
+          schema: { type: boolean, default: false }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              title: 촬영 위치 확인
+              tags: [현장, 사진]
+      responses:
+        "201":
+          description: 메모가 추가되었습니다.
+          content:
+            application/json:
+              example: { id: 42, title: 촬영 위치 확인 }
+        "404":
+          description: 해당 프로젝트가 없습니다.
+          content:
+            application/json:
+              example: { error: project_not_found }
+        "422":
+          description: 메모 제목을 입력하세요.
+          content:
+            application/json:
+              example: { error: title_required }

@@ -1,0 +1,225 @@
+.project-switch {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 8px;
+}
+#manage-projects {
+  padding-inline: 8px;
+  font-size: 13px;
+  justify-content: start;
+  color: var(--ink);
+  font-weight: 550;
+  gap: 8px;
+}
+#manage-projects svg {
+  color: var(--muted);
+}
+#manage-projects::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 auto;
+  border: solid var(--muted);
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+}
+#project-picker,
+#projects select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+#project-picker {
+  font-size: 13px;
+  padding: 6px;
+  margin-bottom: 4px;
+}
+#projects {
+  width: min(535px, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+}
+.project-heading,
+#project-list li,
+#project-list [data-action=open] > span {
+  display: flex;
+  align-items: center;
+}
+.project-heading {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.project-heading h2 {
+  margin: 0;
+}
+#project-list {
+  list-style: none;
+  padding: 4px;
+  margin: 0 -4px;
+  max-height: 52dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#project-list li {
+  gap: 4px;
+}
+#project-list li + li {
+  margin-top: 4px;
+}
+#project-list [data-action=open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  text-align: left;
+  padding: 4px 8px;
+  flex: 1;
+  color: var(--ink);
+}
+#project-list [data-action=open] > span {
+  gap: 8px;
+}
+#project-list b,
+#project-list code {
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#project-list code {
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+#project-list [aria-current] {
+  color: var(--tone);
+  background: var(--tint);
+}
+#project-list [aria-current] b {
+  font-weight: 650;
+}
+#project-list small {
+  font-weight: normal;
+  color: var(--muted);
+}
+.project-controls {
+  display: grid;
+  align-items: center;
+  grid-template-columns: repeat(4, 32px);
+  gap: 2px;
+}
+#project-list button:disabled {
+  opacity: 0.36;
+}
+#project-list [data-action=remove]:hover {
+  color: var(--alert);
+}
+.project-grip {
+  display: flex;
+  padding-block: 10px;
+  color: var(--muted);
+  cursor: grab;
+}
+.project-grip svg {
+  stroke-width: 3;
+}
+#project-list [data-drop=before] {
+  box-shadow: 0 -2px var(--tone);
+}
+#project-list [data-drop=after] {
+  box-shadow: 0 2px var(--tone);
+}
+#projects .actions {
+  margin-top: 16px;
+}
+#projects input,
+#projects select {
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+#projects input[readonly] {
+  background: var(--side);
+  color: var(--muted);
+}
+#project-address,
+#project-remove,
+#project-location,
+#project-feedback {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#project-remove p + p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+#project-remove .primary {
+  background: #ad3728;
+}
+#project-feedback {
+  color: var(--muted);
+  font-size: 13px;
+}
+#project-feedback:has(span:not(:empty)) {
+  margin-top: 12px;
+}
+#project-error {
+  color: var(--alert);
+}
+#project-reload {
+  color: var(--tone);
+}
+@media (max-width: 520px) {
+  #projects {
+    padding: 12px;
+  }
+  #projects button {
+    min-height: 36px;
+  }
+  #projects .actions {
+    font-size: 13px;
+    gap: 4px;
+  }
+  #project-list li {
+    gap: 0;
+  }
+  .project-controls {
+    grid-template-columns: repeat(4, 30px);
+    gap: 0;
+  }
+  .project-grip {
+    display: none;
+  }
+  #project-list b {
+    font-size: 13px;
+  }
+  #projects input,
+  #projects select {
+    font-size: 16px;
+  }
+}
+@media (pointer: coarse) {
+  .project-grip {
+    display: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #manage-projects::after {
+    transition: translate var(--motion);
+  }
+  #manage-projects:is(:hover, :focus-visible)::after {
+    translate: 3px;
+  }
+  #project-list li {
+    transition: box-shadow var(--fast);
+  }
+}

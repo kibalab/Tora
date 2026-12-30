@@ -1,0 +1,217 @@
+[
+  {
+    "packages": [
+      "eframe",
+      "egui",
+      "ecolor",
+      "emath",
+      "epaint",
+      "epaint_default_fonts",
+      "egui-winit",
+      "egui_glow",
+      "egui_extras"
+    ],
+    "revision": "af96e0373c18477b77236e2bfc89735af007b1c2",
+    "origin": "emilk/egui",
+    "license": "MIT",
+    "file": "egui.LICENSE",
+    "original": "LICENSE-MIT"
+  },
+  {
+    "packages": ["dispatch"],
+    "revision": "82d6c7a5b75dc0c71c3f46f87bb6c16a476f7748",
+    "origin": "SSheldon/rust-dispatch",
+    "original": "Cargo.toml",
+    "license": "MIT",
+    "credit": "Author: Steven Sheldon",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["block2"],
+    "version": "0.5.1",
+    "revision": "4fc083f1c6d6784577e38b0ee8dbd344481e2fd2",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.txt",
+    "license": "MIT",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["objc-sys"],
+    "revision": "4fc083f1c6d6784577e38b0ee8dbd344481e2fd2",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.txt",
+    "license": "MIT",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["objc2"],
+    "version": "0.5.3",
+    "revision": "5237cbf081d04ef75a1f6a207b4018e7c1ae7438",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.txt",
+    "license": "MIT",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["objc2-app-kit", "objc2-foundation"],
+    "version": "0.2.2",
+    "revision": "e282618be4c3a3b9542957e0c8540e9588472ce8",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.txt",
+    "license": "MIT",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["block2"],
+    "version": "0.6.2",
+    "revision": "b4167b582b2f75f9a1be75495c41b765344fd03c",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.md",
+    "license": "MIT",
+    "credit": "Mads Marquart and the objc2 contributors",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["dispatch2"],
+    "revision": "8852b424193ca41602281b3d7540d7c8ed51e49a",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.md",
+    "license": "MIT",
+    "credit": "Mads Marquart, Mary and the objc2 contributors",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["objc2"],
+    "version": "0.6.5",
+    "revision": "d7d2fa23ceaa5e6096c923b081040e5d81b3b9df",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.md",
+    "license": "MIT",
+    "credit": "Mads Marquart and the objc2 contributors",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": ["objc2-encode"],
+    "revision": "8d214f5477365ffcbcbb7de058c86ed9a518efb7",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.md",
+    "license": "MIT",
+    "credit": "Mads Marquart and the objc2 contributors",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": [
+      "objc2-app-kit",
+      "objc2-core-foundation",
+      "objc2-core-graphics",
+      "objc2-foundation",
+      "objc2-uniform-type-identifiers"
+    ],
+    "version": "0.3.2",
+    "revision": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+    "origin": "madsmtm/objc2",
+    "original": "LICENSE.md",
+    "license": "MIT",
+    "credit": "Mads Marquart and the objc2 contributors",
+    "file": "objc2.LICENSE"
+  },
+  {
+    "packages": [
+      "profiling"
+    ],
+    "revision": "8271551172eb6fa4cba47369aedd93790c623df9",
+    "origin": "aclysma/profiling",
+    "license": "MIT",
+    "file": "profiling.LICENSE",
+    "original": "LICENSE-MIT"
+  },
+  {
+    "packages": [
+      "clipboard-win"
+    ],
+    "revision": "f5c82a7986ab40b61fc11969cdc10a243e73c175",
+    "origin": "DoumanAsh/clipboard-win",
+    "license": "BSL-1.0",
+    "file": "clipboard-win.LICENSE"
+  },
+  {
+    "packages": [
+      "match_token"
+    ],
+    "revision": "6db7bbf1c4dfaecd28731950d427e40c8b911bef",
+    "origin": "servo/html5ever",
+    "license": "MIT",
+    "file": "html5ever.LICENSE",
+    "original": "LICENSE-MIT"
+  },
+  {
+    "packages": [
+      "selectors"
+    ],
+    "revision": "7f8df16fddb15b6ac9097f8ab25caffff1a7095e",
+    "license": "MPL-2.0",
+    "file": "MPL-2.0.LICENSE",
+    "url": "https://www.mozilla.org/MPL/2.0/"
+  },
+  {
+    "packages": [
+      "gl_generator"
+    ],
+    "revision": "ea503e8d5fb6d73c6030e6191ce738cd3bf3433e",
+    "origin": "brendanzab/gl-rs",
+    "license": "Apache-2.0",
+    "file": "Apache-2.0.LICENSE",
+    "credit": "Copyright 2015 Brendan Zabarauskas and the gl-rs developers"
+  },
+  {
+    "packages": [
+      "khronos_api"
+    ],
+    "revision": "f150967b1c44ae888e6676f93f639ebc82771bdc",
+    "origin": "brendanzab/gl-rs",
+    "license": "Apache-2.0",
+    "file": "Apache-2.0.LICENSE",
+    "credit": "Copyright 2015 Brendan Zabarauskas and the gl-rs developers\nCopyright (c) 2013-2018 The Khronos Group Inc."
+  },
+  {
+    "packages": [
+      "mac"
+    ],
+    "version": "0.1.1",
+    "credit": "Author: Jonathan Reem",
+    "license": "Apache-2.0",
+    "file": "Apache-2.0.LICENSE",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  {
+    "packages": [
+      "fxhash"
+    ],
+    "version": "0.2.1",
+    "credit": "Author: cbreeden\nCopyright 2015 The Rust Project Developers",
+    "license": "Apache-2.0",
+    "file": "Apache-2.0.LICENSE",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  {
+    "packages": [
+      "oxc_allocator",
+      "oxc_ast",
+      "oxc_ast_macros",
+      "oxc_ast_visit",
+      "oxc_data_structures",
+      "oxc_diagnostics",
+      "oxc_ecmascript",
+      "oxc_estree",
+      "oxc_parser",
+      "oxc_regular_expression",
+      "oxc_span",
+      "oxc_str",
+      "oxc_syntax"
+    ],
+    "origin": "oxc-project/oxc",
+    "revision": "949033f39bff1314a434fd988df05c039f16fd1a",
+    "license": "MIT",
+    "file": "oxc.LICENSE"
+  }
+]

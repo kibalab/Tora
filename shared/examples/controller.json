@@ -1,0 +1,11 @@
+{
+  "components": {
+    "TSMPSetup": {
+      "fields": {
+        "width": { "type": "integer", "label": "Width", "value": 1280, "min": 1, "max": 4096, "tab": "Frame", "unit": "px" },
+        "height": { "type": "integer", "label": "Height", "value": 720, "min": 1, "max": 2160, "tab": "Frame", "unit": "px" },
+        "samples": { "type": "integer", "label": "Sample Size", "value": 2, "min": 1, "max": 8, "tab": "Sampling" }
+      }
+    }
+  }
+}

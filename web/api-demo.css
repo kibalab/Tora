@@ -1,0 +1,143 @@
+/* Isolated styles for the optional local OpenAPI examples. */
+.prose .ka-demo {
+  margin: 1rem 0;
+  padding: clamp(12px, 3vw, 16px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  line-height: 1.6;
+  min-width: 0;
+}
+.prose .ka-demo h3 {
+  margin: 0 0 0.5rem;
+}
+.prose .ka-demo p {
+  margin: 0.75rem 0;
+}
+.ka-demo small {
+  color: var(--sub);
+  font-size: 0.8rem;
+  display: block;
+}
+.ka-line,
+.ka-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.ka-line {
+  margin: 0.5rem 0;
+}
+.ka-line > b,
+.ka-demo [data-api-response] b {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--tint);
+  color: var(--tone);
+  font: bold 0.85rem var(--kd-mono);
+}
+.ka-line > small,
+.ka-line > select {
+  margin-left: auto;
+}
+.ka-fields {
+  margin: 0.75rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 12px;
+}
+.ka-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.ka-fields label > span {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ka-fields b {
+  font-size: 0.9rem;
+}
+.ka-demo :is(input, textarea, select) {
+  padding: 7px 9px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 0;
+  font-size: 1rem;
+}
+.ka-fields :is(input, textarea, select) {
+  width: 100%;
+}
+.ka-fields .ka-payload {
+  grid-column: 1 / -1;
+}
+.ka-fields textarea {
+  resize: vertical;
+  font-family: var(--kd-mono);
+  line-height: 1.5;
+}
+.ka-demo [role='alert']:not(:empty) {
+  font-size: 0.9rem;
+  margin-block: 10px;
+  color: var(--ink);
+}
+.ka-demo [aria-invalid='true'] {
+  border-color: #d36947;
+}
+.ka-actions {
+  gap: 4px;
+  margin: 1rem 0 0.5rem;
+}
+.ka-actions button {
+  padding: 7px 9px;
+  color: var(--sub);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.ka-actions span {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.ka-actions span:last-child {
+  margin-left: auto;
+}
+.ka-actions button:disabled {
+  opacity: 0.5;
+}
+.ka-actions button:hover:not(:disabled),
+.ka-actions [aria-pressed='true'] {
+  color: var(--tone);
+  background: var(--tint);
+}
+.ka-ready [data-api-sample] > strong {
+  display: none;
+}
+.prose .ka-demo pre {
+  padding: 12px;
+  margin: 0.5rem 0 0.75rem;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 8px;
+  max-height: 26rem;
+  overflow: auto;
+  font: 0.86rem/1.65 var(--kd-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 570px) {
+  .ka-actions {
+    gap: 2px;
+  }
+  .ka-actions button {
+    padding-inline: 7px;
+    min-height: 36px;
+  }
+}

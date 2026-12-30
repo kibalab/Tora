@@ -1,0 +1,122 @@
+#kd-tutorial {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+#kd-tutorial h2 {
+  margin: 0 0 0.75rem;
+}
+#kd-tutorial ol {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+#kd-tutorial li {
+  padding: 0.75rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+#kd-tutorial li:target h3 a {
+  color: var(--tone);
+  text-decoration: underline;
+}
+#kd-tutorial li h3 {
+  margin: 0;
+  font-size: 1.06rem;
+}
+#kd-tutorial h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+#kd-tutorial h3 a:hover {
+  color: var(--tone);
+  text-decoration: underline;
+}
+#kd-tutorial li p {
+  margin: 0.5rem 0 0;
+  font-size: 0.94rem;
+}
+#kd-tutorial li .kt-deps,
+#kd-tutorial li .kt-example {
+  color: var(--sub);
+  font-size: 0.84rem;
+}
+#kd-tutorial details {
+  margin: 0.55rem 0;
+  padding: 0;
+  border: none;
+  font-size: 0.87rem;
+}
+#kd-tutorial summary {
+  padding: 0.3rem 0;
+  color: var(--tone);
+  font-weight: 550;
+}
+#kd-tutorial details p {
+  background: var(--soft);
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+}
+.kt-host,
+.kt-progress,
+.kt-step,
+.kt-step label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--sub);
+}
+.kt-progress {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.kt-progress progress {
+  flex: 1 0 72px;
+  width: 100px;
+  height: 10px;
+  accent-color: var(--tone);
+}
+.kt-host {
+  margin-bottom: 0.75rem;
+}
+.kt-progress button,
+.kt-host button {
+  color: var(--tone);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 32px;
+}
+.kt-progress button:disabled {
+  color: var(--sub);
+  text-decoration: none;
+}
+.kt-step label {
+  gap: 0.4rem;
+  cursor: pointer;
+  min-height: 36px;
+  color: var(--ink);
+}
+.kt-step label:has(:disabled) {
+  color: var(--sub);
+  cursor: default;
+}
+.kt-step input {
+  margin: 0;
+  accent-color: var(--tone);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+[data-done='true'] .kt-step span {
+  font-weight: 600;
+  color: var(--tone);
+}
+@media print {
+  #kd-tutorial :is(.kt-progress, .kt-step, .kt-host, .kt-example) {
+    display: none;
+  }
+}

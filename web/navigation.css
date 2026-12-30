@@ -1,0 +1,158 @@
+/* Keep the drawer heading and filter in separate rows. Scrolling a long
+   chapter list should leave both the filter and the close button reachable. */
+.kd-dialog[open][data-view='rail'] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+.kd-dialog[data-view='rail'] .kd-dialog-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.kd-dialog .kd-rail {
+  --nav-paper: var(--floating);
+  min-height: 0;
+}
+.kd-tree {
+  min-height: 0;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.kd-layout .kd-tree {
+  padding: 0 16px 24px 0;
+}
+.kd-layout .kd-nav-filter {
+  margin-right: 17px;
+}
+@media (min-width: 781px) and (max-width: 1120px) {
+  .kd-layout .kd-tree { padding-right: 12px }
+  .kd-layout .kd-nav-filter { margin-right: 13px }
+}
+.kd-nav-filter {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  background: var(--nav-paper, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin: 0 1px 8px;
+  font-size: .8125rem;
+}
+.kd-nav-filter label {
+  display: grid;
+  place-items: center;
+  padding: 0 8px;
+  align-self: stretch;
+  cursor: text;
+}
+.kd-nav-filter input {
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0 4px 0 0;
+  outline: 0;
+  color: var(--ink);
+}
+.kd-nav-filter input::placeholder { color: var(--sub) }
+.kd-nav-filter input::-webkit-search-cancel-button { display: none }
+.kd-nav-filter:has(input:focus-visible) {
+  border-color: var(--sub);
+}
+.kd-nav-filter button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  align-self: stretch;
+  border-radius: 6px;
+  outline-offset: -2px;
+}
+.kd-nav-filter button .kd-icon {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+.kd-nav-filter button:is(:hover, :focus-visible) {
+  color: var(--tone);
+  background: var(--tint);
+}
+.kd-dialog .kd-nav-filter {
+  min-height: 46px;
+  font-size: 1rem;
+}
+.kd-dialog .kd-nav-filter button { width: 44px }
+.kd-nav-empty {
+  padding: 0 10px;
+  font-size: .8125rem;
+}
+.kd-branch > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px calc(8px + var(--kd-indent));
+  list-style: none;
+  border-radius: 6px;
+  color: var(--sub);
+  font-weight: 620;
+  font-size: .75rem;
+  outline-offset: -2px;
+}
+.kd-branch > summary::-webkit-details-marker {
+  display: none;
+}
+.kd-branch > summary span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kd-branch > summary .kd-icon {
+  width: 14px;
+  height: 14px;
+}
+.kd-branch:not([open]) > summary .kd-icon {
+  transform: rotate(-90deg);
+}
+.kd-branch > summary:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.kd-tree > :is(.kd-branch, a):not([hidden]) ~ .kd-branch {
+  margin-block-start: 12px;
+}
+.kd-branch > .kd-branch {
+  margin-block: 4px;
+}
+.kd-rail a[data-page-id] {
+  padding-inline-start: calc(8px + var(--kd-indent, 0px));
+}
+.kd-branch .kd-branch a[data-page-id] {
+  gap: 7px;
+  padding-inline-end: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kd-branch > summary .kd-icon {
+    transition: transform .14s ease-out;
+  }
+  /* Only animate deliberate toggles. Restoring a tree or filtering many
+     branches at once must leave the resulting links immediately usable. */
+  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    .kd-branch::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      opacity: 0;
+    }
+    .kd-branch[data-toggle]::details-content {
+      transition: block-size 175ms ease-out, opacity 130ms ease-out,
+        content-visibility 175ms allow-discrete;
+    }
+    .kd-branch[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+.prose ul.kd-directory {
+  list-style: none;
+  padding: 0;
+  margin-block: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.prose:has(> .kd-directory:first-child) {
+  padding-top: 0;
+}
+.prose ul.kd-directory:first-child {
+  margin-top: 0;
+  border-top: 0;
+}
+.prose .kd-directory > li {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+.prose .kd-directory > li > a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 8px;
+  color: var(--sub);
+  line-height: 1.78;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.kd-directory .kd-topic {
+  stroke-width: 1.7;
+}
+.kd-directory-title,
+.kd-directory-note {
+  display: block;
+}
+.kd-directory-title {
+  color: var(--tone);
+  font-weight: 570;
+}
+.kd-directory-note {
+  font-size: 0.875rem;
+}
+.prose .kd-directory a:is(:hover, :focus-visible) {
+  background: var(--soft);
+}
+.kd-directory a:is(:hover, :focus-visible) .kd-topic {
+  color: var(--tone);
+}
+.kd-directory a:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: -2px;
+}
+@media (max-width: 780px) {
+  .prose .kd-directory > li > a {
+    padding: 12px 0;
+    gap: 8px;
+  }
+}

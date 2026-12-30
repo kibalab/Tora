@@ -1,0 +1,229 @@
+/* The unanimated reader is the default, including print and embedded
+   browsers that don't expose a motion preference. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --kd-fast: 130ms;
+    --kd-motion: 190ms;
+    --kd-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  @keyframes kd-enter {
+    from {
+      opacity: 0;
+      translate: var(--kd-from, 0 -5px);
+    }
+  }
+  @keyframes kd-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes kd-arrive {
+    from {
+      opacity: 0.65;
+      translate: 0 4px;
+    }
+  }
+
+  /* The article, its anchors and the sticky header stay in place. */
+  .kd-page-head {
+    animation: kd-arrive var(--kd-motion) var(--kd-ease);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--kd-motion);
+    animation-timing-function: ease-out;
+  }
+  :where(
+    .kd-rail a,
+    .kd-branch > summary,
+    .kd-nav-filter button,
+    .kd-areas a,
+    .kd-product-links a,
+    .kd-entry a,
+    .tc-panel button,
+    .kd-toc a,
+    .kd-menu a,
+    .kd-menu button,
+    .kd-pop summary,
+    .kd-search,
+    .kd-icon-btn,
+    .kd-copy,
+    .kd-wrap,
+    .kd-more,
+    .kd-directory a,
+    .kd-adjacent a,
+    .kd-anchor,
+    .kd-group a,
+    .kd-edit a,
+    [data-control] button,
+    .ks-dialog button,
+    .ks-find button,
+    .ks-history a,
+    .ka-actions button,
+    .kt-step label,
+    .kt-step span
+  ) {
+    transition-property: color, background-color, opacity;
+    transition-duration: var(--kd-fast);
+    transition-timing-function: ease-out;
+  }
+  .kd-search,
+  .kd-nav-filter,
+  .ks-bar,
+  .ks-find,
+  .tc-panel :is(button, input, select) {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: var(--kd-fast);
+  }
+  /* Keep feedback on the control's own rounded surface on touch devices. */
+  @media (any-pointer: coarse) {
+    :is(.kd-bar, .kd-mobile, .kd-dialog, .ks-dialog, .kd-code, [data-control], .kd-section-tools)
+      :is(button, summary, a) {
+      -webkit-tap-highlight-color: transparent;
+    }
+    :is(.kd-bar, .kd-mobile, .kd-dialog, .ks-dialog, .kd-code, [data-control], .kd-section-tools)
+      :is(button, summary, a):active {
+      background-color: var(--tint);
+      color: var(--tone);
+      transition-duration: 50ms;
+    }
+  }
+  .kd-pop > summary .kd-icon,
+  .ks-actions .kd-icon,
+  .kd-directory .kd-icon,
+  .kd-adjacent .kd-icon,
+  .kd-icon-btn .kd-icon,
+  .kd-copy .kd-icon {
+    transition:
+      transform var(--kd-motion) var(--kd-ease),
+      color var(--kd-fast),
+      fill var(--kd-fast);
+  }
+  :is(.kd-copy, .kd-search, .kd-icon-btn, .kd-tools summary):active .kd-icon {
+    transform: scale(0.88);
+    transition-duration: 65ms;
+  }
+  .kd-directory a:is(:hover, :focus-visible) > svg:last-child,
+  .kd-right:is(:hover, :focus-visible) .kd-icon {
+    transform: translateX(3px);
+  }
+  .kd-left:is(:hover, :focus-visible) .kd-icon {
+    transform: translateX(-3px);
+  }
+
+  /* Details keep their native focus/escape behavior. Animate the panel,
+     never the button or the height of the masthead. */
+  .kd-code-menu.above {
+    --kd-from: 0 4px;
+  }
+  .kd-pop[open] > :is(.kd-menu, .kd-toc),
+  .ks-find:not([hidden]),
+  .ks-preview,
+  .ks-footer:not([hidden]),
+  #kd-tutorial details[open] > p {
+    animation: kd-enter 155ms var(--kd-ease);
+  }
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .kd-pop:not([open])::details-content {
+      transition: content-visibility 100ms allow-discrete;
+    }
+    .kd-pop:not([open]) > :is(.kd-menu, .kd-toc) {
+      opacity: 0;
+      translate: var(--kd-from, 0 -5px);
+      pointer-events: none;
+      transition:
+        opacity 95ms ease-in,
+        translate 100ms ease-in;
+    }
+  }
+
+  .kd-dialog[open],
+  .ks-dialog[open] {
+    --kd-from: 0 7px;
+    animation: kd-enter var(--kd-motion) var(--kd-ease);
+  }
+  .kd-dialog[open][data-view='rail'] {
+    --kd-from: -22px 0;
+  }
+  .kd-dialog[open]::backdrop,
+  .ks-dialog[open]::backdrop {
+    animation: kd-fade 155ms ease-out;
+  }
+  /* Search retains its content after close(). Let it fade out of the
+     top layer without delaying focus return or catching another click.
+     The reader dialog returns its content to the page immediately. */
+  @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+    .ks-dialog:not([open]),
+    .ks-dialog:not([open])::backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 100ms ease-in,
+        display 100ms allow-discrete,
+        overlay 100ms allow-discrete;
+    }
+  }
+
+  /* No list entrance on each keystroke. Keep pointer and key selection
+     feedback short enough to follow a held arrow key. */
+  .ks-row {
+    transition:
+      color 85ms,
+      background-color 85ms;
+  }
+  .ks-row[aria-selected='true'] {
+    transition-duration: 50ms;
+  }
+
+  /* A changed example fades in under its stationary toolbar. */
+  @starting-style {
+    .tc-tabs ~ .tc-fields .tc-row:not([hidden]),
+    [data-case][data-switched] > :not(.kd-code),
+    [data-case][data-switched] > .kd-code > pre,
+    .ka-ready :is([data-api-sample], [data-api-response]):not([hidden]) {
+      opacity: 0.42;
+    }
+  }
+  .tc-tabs ~ .tc-fields .tc-row,
+  [data-case][data-switched] > :not(.kd-code),
+  [data-case][data-switched] > .kd-code > pre,
+  .ka-ready :is([data-api-sample], [data-api-response]) {
+    transition: opacity var(--kd-motion) ease-out;
+  }
+
+  @keyframes kd-confirm {
+    from {
+      opacity: 0.4;
+      transform: scale(0.65);
+    }
+    65% {
+      transform: scale(1.08);
+    }
+  }
+  .kd-icon:has(use[href='#kd-icon-check']),
+  [data-save][aria-pressed='true'] .kd-icon {
+    animation: kd-confirm var(--kd-motion) var(--kd-ease);
+  }
+  [data-save][aria-pressed='true'] .kd-icon {
+    color: var(--tone);
+  }
+  @keyframes kd-notice {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+    10%,
+    91% {
+      opacity: 1;
+      translate: 0 0;
+    }
+    to {
+      opacity: 0;
+      translate: 0 3px;
+    }
+  }
+  .kd-status:not(:empty) {
+    animation: kd-notice 1.8s var(--kd-ease) both;
+  }
+}

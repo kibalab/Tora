@@ -1,0 +1,8 @@
+**
+!Cargo.toml
+!Cargo.lock
+!*/Cargo.toml
+!*/src/lib.rs
+!*/src/main.rs
+!server/src/**
+!server/tests/**

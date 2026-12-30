@@ -1,0 +1,100 @@
+{
+  "home.title": ["Tora · Markdown 위키 엔진", "Tora · Markdown wiki engine", "Tora · Markdown Wiki エンジン"],
+  "home.description": [
+    "Tora(Toramaki)는 Markdown으로 검색 가능한 정적 사이트와 오프라인 도움말을 만드는 위키 엔진입니다.",
+    "Tora (Toramaki) is a wiki engine that turns Markdown into a searchable static site and offline help.",
+    "Tora（Toramaki）は、Markdown から検索機能付きの静的サイトとオフラインヘルプを作成する Wiki エンジンです。"
+  ],
+  "showcase.title": ["쇼케이스 · Tora", "Showcase · Tora", "ショーケース · Tora"],
+  "showcase.description": [
+    "사용 안내서에 실린 3D 모형과 API 요청 예제를 직접 조작하고 원문을 확인하세요.",
+    "Rotate a 3D model, preview an API request and inspect the source in the Tora user guide.",
+    "ユーザーガイドの 3D モデルや API リクエストの例を操作し、ソースを確認できます。"
+  ],
+  "releases.title": ["릴리스 · Tora", "Releases · Tora", "リリース · Tora"],
+  "releases.description": ["Tora의 버전별 변경 사항과 설치 파일입니다.", "Release notes and downloads for Tora.", "Tora のバージョンごとの変更点と配布ファイルです。"],
+  "skip": ["본문으로 바로가기", "Skip to content", "本文へスキップ"],
+  "navigation": ["주요 메뉴", "Main navigation", "メインメニュー"],
+  "guide": ["사용 안내서", "User guide", "ユーザーガイド"],
+  "showcase": ["쇼케이스", "Showcase", "ショーケース"],
+  "releases": ["릴리스", "Releases", "リリース"],
+  "studio": ["웹 편집기", "Web editor", "Web エディター"],
+  "download": ["다운로드", "Downloads", "ダウンロード"],
+  "language": ["언어", "Language", "言語"],
+  "language.ko": ["한국어", "한국어", "한국어"],
+  "language.en": ["English", "English", "English"],
+  "language.ja": ["日本語", "日本語", "日本語"],
+  "theme": ["화면 테마", "Theme", "テーマ"],
+  "light": ["라이트", "Light", "ライト"],
+  "dark": ["다크", "Dark", "ダーク"],
+  "system": ["시스템 설정", "System", "システム設定"],
+  "issues": ["문제 신고", "Report an issue", "問題を報告"],
+  "installer": ["설치 파일 고르기", "Choose an installer", "インストーラーを選ぶ"],
+  "filename": ["예제 파일명", "Example filename", "ファイル名の例"],
+  "conditional": ["조건별 본문", "Conditional content", "条件による表示の切り替え"],
+  "os": ["운영체제", "Operating system", "OS"],
+  "cpu": ["아키텍처", "Architecture", "アーキテクチャ"],
+  "example": ["예제 열기", "Open example", "例を開く"],
+  "quickstart": ["첫 위키 만들기", "Create a wiki", "Wiki を作る"],
+  "setup": [
+    "CLI를 설치한 뒤 터미널에서 실행하세요. 표시된 주소를 열면 새 프로젝트를 편집할 수 있습니다.",
+    "Install the CLI and run these commands. Open the address printed in the terminal to edit your project.",
+    "CLI のインストール後に実行してください。ターミナルに表示された URL を開くと、プロジェクトを編集できます。"
+  ],
+  "installCli": ["CLI 설치", "Install the CLI", "CLI のインストール"],
+  "templates": ["템플릿", "Templates", "テンプレート"],
+  "import": ["README 가져오기", "Import a README", "README の取り込み"],
+  "desktop": ["데스크톱 앱", "Desktop app", "デスクトップアプリ"],
+  "game": ["게임 플러그인", "Game plugin", "ゲームプラグイン"],
+  "copy": ["명령어 복사", "Copy commands", "コマンドをコピー"],
+  "copied": ["복사됨", "Copied", "コピーしました"],
+  "manual": ["선택한 명령어를 복사하세요", "Copy the selected commands", "選択したコマンドをコピーしてください"],
+  "viewAll": ["모두 보기", "View all", "すべて見る"],
+  "examples": ["예제 목록", "Examples", "使用例"],
+  "more": ["안내서의 다른 예제", "More from the guide", "ガイドのその他の例"],
+  "source": ["원문과 설정 보기", "View source and settings", "ソースと設定を見る"],
+  "projectionTitle": ["3D 모형 회전", "3D rotation", "3D モデルの回転"],
+  "projectionShort": ["각도와 투명도 조절", "Adjust angle and opacity", "角度と不透明度を調整"],
+  "projectionLong": [
+    "회전각을 바꾸고 윤곽선을 켜 보세요. 30°에서 수식을 실행하면 사인값 0.5가 표시됩니다.",
+    "Change the angle and switch to wireframe. Run the expression at 30° to see its sine, 0.5.",
+    "回転角を変えてワイヤーフレームをオンにします。30° で式を実行すると、サインの値が 0.5 と表示されます。"
+  ],
+  "apiTitle": ["API 요청 미리보기", "API request preview", "API リクエストのプレビュー"],
+  "apiShort": ["입력값에 따라 바뀌는 코드", "Generate code from form inputs", "入力に合わせてコードを生成"],
+  "apiLong": [
+    "project에 summer trip을 입력하고 notify를 true로 바꿔 보세요. 요청을 보내지 않고 cURL, JavaScript, Python 코드를 확인할 수 있습니다.",
+    "Enter summer trip for project and set notify to true. Compare the cURL, JavaScript and Python code without sending a request.",
+    "project に summer trip を入力し、notify を true にします。リクエストを送信せずに cURL、JavaScript、Python のコードを確認できます。"
+  ],
+  "flowTitle": ["Mermaid 흐름도", "Mermaid flowcharts", "Mermaid フローチャート"],
+  "flowShort": ["Markdown에서 SVG 생성", "Render Markdown diagrams as SVG", "Markdown から SVG を生成"],
+  "choiceShort": ["운영체제별 설치 파일 선택", "Choose an installer by platform", "OS に応じたファイルを表示"],
+  "catalogTitle": ["게임 명령어 목록", "Game command catalog", "ゲームのコマンド一覧"],
+  "catalogShort": ["YAML로 명령어와 권한 관리", "Define permissions in YAML", "コマンドと権限を YAML で管理"],
+  "beta": [
+    "첫 공개 베타입니다. 브라우저에서 Tora를 사용하거나 운영체제에 맞는 앱과 명령줄 도구를 설치할 수 있습니다.",
+    "This is the first public beta. Use the web editor in your browser or install the desktop apps and command-line tools for your platform.",
+    "最初の公開ベータ版です。ブラウザーで Web エディターを使うか、OS に合ったアプリとコマンドラインツールをインストールできます。"
+  ],
+  "apps": ["Windows x64 · Server는 Linux x64 포함", "Windows x64 · Server also includes Linux x64", "Windows x64 · Server は Linux x64 版も同梱"],
+  "archives": ["Windows x64 · Linux x64 · VSIX 확장", "Windows x64 · Linux x64 · VSIX extension", "Windows x64 · Linux x64 · VSIX 拡張機能"],
+  "installVsix": ["VS Code 확장 설치", "Install the VS Code extension", "VS Code 拡張機能のインストール"],
+  "reader": ["Reader에 설명서 담기", "Bundle a manual with Reader", "Reader にマニュアルを同梱"],
+  "layoutTitle": ["문서 레이아웃과 탐색", "Document layout and navigation", "ドキュメントのレイアウトとナビゲーション"],
+  "layoutSummary": [
+    "화면 너비에 맞춰 문서 목록과 목차를 배치합니다. 0.13에서 사용하던 랜딩 페이지 전용 블록 7종을 제거했습니다.",
+    "Navigation and the table of contents adapt to the window width. This release removed the seven landing page blocks from 0.13.",
+    "画面幅に合わせてドキュメント一覧と目次を配置します。0.13 のランディングページ専用ブロック 7 種を削除しました。"
+  ],
+  "migrate": ["링크 목록으로 바꾸기", "Convert links to a directory", "リンク一覧への置き換え"],
+  "interactiveTitle": ["대화형 문서와 번역 관리", "Interactive pages and translations", "対話型ドキュメントと翻訳管理"],
+  "interactiveSummary": [
+    "실습 블록에서 입력값에 따라 완료 여부를 판정합니다. 원문이 바뀐 문단과 번역이 누락된 항목을 확인할 수 있습니다.",
+    "Practice blocks check progress against input values. Translation reports identify changed paragraphs and missing translations.",
+    "実習ブロックでは入力値に基づいて完了を判定します。原文が変わった段落や翻訳の抜けも確認できます。"
+  ],
+  "components": ["실습 블록", "Practice blocks", "実習ブロック"],
+  "translations": ["번역 관리", "Manage translations", "翻訳管理"],
+  "changelog": ["전체 변경 이력", "Full changelog", "すべての変更履歴"]
+}

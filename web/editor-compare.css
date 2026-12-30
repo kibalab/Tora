@@ -1,0 +1,125 @@
+#manage-translations {
+  justify-content: start;
+  gap: 8px;
+  padding-inline: 8px;
+  font-size: 13px;
+}
+#translations {
+  width: min(880px,94vw);
+  max-width: none;
+  max-height: 91dvh;
+  overscroll-behavior: contain;
+  font-size: 13px;
+}
+#translations h2,
+#translations code,
+#translations tbody th {
+  overflow-wrap: anywhere;
+}
+#translation-view[aria-busy=true] { opacity: .65 }
+#translation-alert, .compare-issues { color: var(--alert) }
+#translations .compare-controls, .compare-actions, .compare-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.compare-controls > button:last-child, .compare-tools > span:last-child { margin-left: auto }
+#translations select {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 6px;
+  border-radius: 6px;
+  font: inherit;
+  max-width: 100%;
+}
+.compare-tools { margin: 12px 0 0; gap: 8px }
+.compare-tools label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--muted);
+  margin: 0;
+  cursor: pointer;
+}
+.compare-tools input[type=checkbox] { width: auto; margin: 0; accent-color: var(--tone) }
+.compare-tools input[type=search] { width: min(250px,100%) }
+.compare-info, .compare-pair small { color: var(--muted) }
+.compare-scroll {
+  margin-top: 12px;
+  max-height: min(57dvh,600px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.compare-scroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  line-height: 1.4;
+}
+.compare-scroll td, .compare-scroll th {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.compare-scroll th {
+  background: var(--paper);
+  position: sticky;
+  left: 0;
+  min-width: 120px;
+  max-width: min(290px,38vw);
+  font-weight: 550;
+}
+.compare-scroll thead th {
+  background: var(--side);
+  color: var(--muted);
+  z-index: 1;
+  top: 0;
+  left: auto;
+  min-width: 90px;
+}
+.compare-scroll thead th:first-child { left: 0; z-index: 2 }
+.compare-scroll code { display: block; margin-top: 2px; font: 12px var(--mono); color: var(--muted) }
+.compare-pill {
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 550;
+}
+.compare-pill:is([data-state=changed],[data-state=source]) {
+  background: var(--tint);
+  color: var(--tone);
+  border-color: transparent;
+}
+.compare-pill:is([data-state=stale],[data-state=missing],[data-state=removed],[data-state=orphan]) {
+  color: var(--alert);
+  background: color-mix(in srgb,var(--alert) 8%,var(--paper));
+  border-color: transparent;
+}
+.compare-pill:is([data-state=current],[data-state=added]) {
+  color: var(--ok);
+  background: color-mix(in srgb,var(--ok) 8%,var(--paper));
+  border-color: transparent;
+}
+.compare-actions { justify-content: flex-end; margin-top: 16px }
+.compare-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 8px 0 }
+.compare-pair > div { padding: 12px; border-radius: 8px; background: var(--side) }
+.compare-caption { margin: 0; font-size: 14px }
+.compare-pair pre { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 var(--mono) }
+#translations summary { cursor: pointer; font-weight: 550; padding: 5px 0 }
+#translations .compare-new { width: min(430px,100%); margin: 0 auto; display: block }
+#translations .compare-new label { display: grid; gap: 4px; margin: 12px 0 }
+@media (max-width:620px) {
+  #translations { padding: 12px }
+  #translations :is(input, select) { font-size: 16px }
+  .compare-pair { grid-template-columns: minmax(0,1fr) }
+  .compare-scroll th { max-width: 138px }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #translation-view { transition: opacity var(--fast) }
+  .compare-scroll, .compare-new { animation: enter var(--motion) }
+}

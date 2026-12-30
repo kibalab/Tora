@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="editor-key" content="__EDITOR_KEY__">
+  <title>문서 편집 · Tora</title>
+  <link rel="icon" href="tora.svg">
+  <link rel="stylesheet" href="editor.css">
+  <link rel="stylesheet" href="editor-projects.css">
+  <link rel="stylesheet" href="editor-compare.css">
+  <!-- TORA_STUDIO_HEAD -->
+  <script defer src="editor-projects.js"></script>
+  <script defer src="editor-compare.js"></script>
+  <script defer src="editor-live.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body data-view="split">
+  <!-- TORA_STUDIO -->
+  <header>
+    <div class="identity">
+      <button id="toggle" title="문서 목록" aria-label="문서 목록" aria-controls="library" aria-expanded="true" data-icon="panel"></button>
+      <!-- TORA_WORDMARK -->
+      <span id="project" hidden></span>
+    </div>
+    <div id="views" role="group" aria-label="보기 방식">
+      <button data-view="write" data-icon="pen">편집</button>
+      <button data-view="split" data-icon="split">나란히</button>
+      <button data-view="live" data-icon="live">라이브</button>
+      <button data-view="read" data-icon="eye">미리보기</button>
+    </div>
+    <div class="actions">
+      <a id="visit" target="_blank" rel="noopener" href="/" aria-label="저장한 사이트 열기" title="저장한 사이트 열기" data-icon="external"></a>
+      <button id="save" class="primary" disabled title="원본 파일에 자동 저장 · 지금 저장 (Ctrl+S)" data-icon="save" aria-label="저장"><span>저장</span></button>
+    </div>
+  </header>
+  <div id="workspace">
+    <div id="shade" hidden></div>
+    <aside id="library">
+      <div class="project-switch">
+        <button id="manage-projects" aria-haspopup="dialog" aria-controls="projects" data-icon="projects">
+          프로젝트 관리
+        </button>
+        <select id="project-picker" aria-label="프로젝트 선택" hidden></select>
+        <button id="manage-translations" aria-haspopup="dialog" aria-controls="translations" data-icon="languages">번역 및 버전 관리</button>
+      </div>
+      <div class="bar">
+        <strong>문서</strong>
+        <button id="add" data-icon="plus" title="새 문서" aria-label="새 문서"></button>
+      </div>
+      <label class="filter" data-icon="search">
+        <input type="search" id="filter" placeholder="파일 찾기" aria-label="파일 찾기" autocomplete="off">
+      </label>
+      <nav id="files" aria-label="문서 파일"></nav>
+    </aside>
+    <main>
+      <div id="panes">
+        <section id="write" aria-label="원본 편집">
+          <div class="bar">
+            <span id="path" dir="ltr">Markdown</span><span id="state" role="status"></span>
+            <button id="refresh" data-icon="refresh" title="디스크에서 다시 열기" aria-label="디스크에서 다시 열기"></button>
+          </div>
+          <div id="tools" role="group" aria-label="서식과 삽입"></div>
+          <textarea id="source" aria-label="Markdown 원본" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>
+        </section>
+        <div id="divider" role="separator" aria-label="편집 창 너비" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0"></div>
+        <section id="read" aria-label="렌더링 결과">
+          <div class="bar">
+            <span id="preview-label" data-icon="eye">미리보기</span>
+            <span id="live-label" data-icon="live">라이브</span>
+            <span id="live-hint">본문을 눌러 수정</span>
+            <span id="activity"></span>
+            <span id="live-state" role="status"></span>
+            <button id="live-refresh" title="저장본 다시 열기" aria-label="저장본 다시 열기" data-icon="refresh"></button>
+            <button id="sync" title="원본 스크롤 따라가기" aria-label="원본 스크롤 따라가기" aria-pressed="true" data-icon="sync"></button>
+            <button id="phone" title="모바일 너비" aria-label="모바일 너비" aria-pressed="false" data-icon="phone"></button>
+          </div>
+          <div id="frames"></div>
+        </section>
+      </div>
+      <div id="notice" hidden role="alert"><span></span><button id="copy" hidden>초안 복사</button></div>
+      <footer>
+        <span id="connection"></span>
+        <span id="position"></span>
+        <span id="count"></span>
+        <span>UTF-8</span>
+      </footer>
+    </main>
+  </div>
+  <dialog id="translations" aria-labelledby="translation-title">
+    <div class="project-heading">
+      <h2 id="translation-title">번역 및 버전 관리</h2>
+      <button id="translation-close" data-icon="close" aria-label="번역 관리 닫기"></button>
+    </div>
+    <p id="translation-alert" role="alert" hidden></p>
+    <div id="translation-view"></div>
+  </dialog>
+  <dialog id="projects" aria-labelledby="project-title">
+    <div class="project-heading">
+      <h2 id="project-title" tabindex="-1">프로젝트 관리</h2>
+      <button id="project-close" aria-label="닫기" title="닫기" data-icon="close"></button>
+    </div>
+    <section id="project-browse">
+      <ol id="project-list" aria-label="프로젝트 순서"></ol>
+      <div class="actions">
+        <button id="project-attach" data-icon="folder">기존 폴더 연결</button>
+        <button id="project-add" class="primary" data-icon="plus">프로젝트 추가</button>
+      </div>
+    </section>
+    <form id="project-form" autocomplete="off" hidden>
+      <label hidden>기존 프로젝트
+        <select id="project-candidates"></select>
+      </label>
+      <label>프로젝트 이름<input name="label" maxlength="120" placeholder="지도 플러그인"></label>
+      <label>주소<input name="slug" required maxlength="100" placeholder="map" spellcheck="false" dir="ltr" aria-describedby="project-address"></label>
+      <small id="project-address"></small>
+      <label>폴더 경로<input name="path" required maxlength="320" placeholder="projects/map" spellcheck="false" dir="ltr" aria-describedby="project-location"></label>
+      <small id="project-location"></small>
+      <label>템플릿<select name="template"></select></label>
+      <div class="actions">
+        <button type="button" id="project-cancel">취소</button>
+        <button class="primary">추가</button>
+      </div>
+    </form>
+    <section id="project-remove" hidden>
+      <p><strong></strong> 프로젝트를 목록에서 삭제할까요?</p>
+      <p>위키에서만 제외합니다. <code></code> 폴더와 안에 있는 원본 문서는 그대로 남습니다.</p>
+      <div class="actions">
+        <button id="project-keep">취소</button>
+        <button class="primary">목록에서 삭제</button>
+      </div>
+    </section>
+    <div id="project-feedback">
+      <span id="project-progress" role="status"></span>
+      <span id="project-error" role="alert"></span>
+      <button id="project-reload" data-icon="refresh" hidden>다시 불러오기</button>
+    </div>
+  </dialog>
+  <dialog id="new">
+    <form>
+      <h2>새 문서</h2>
+      <label>제목<input name="title" required maxlength="100" placeholder="설치하기" autofocus></label>
+      <label>파일 경로<input name="name" required maxlength="200" placeholder="docs/install.md" autocomplete="off"></label>
+      <small>기존 문서 폴더에 Markdown 파일을 만듭니다.</small>
+      <p role="alert"></p>
+      <div class="actions"><button type="button" data-cancel>취소</button><button class="primary">만들기</button></div>
+    </form>
+  </dialog>
+  <dialog id="link">
+    <form>
+      <h2>링크 삽입</h2>
+      <label>표시할 글자<input name="label" required autofocus></label>
+      <label>문서 또는 URL<input name="url" list="targets" required autocomplete="off" placeholder="./install.md"></label>
+      <datalist id="targets"></datalist>
+      <div class="actions"><button type="button" data-cancel>취소</button><button class="primary">삽입</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,25 @@
+// Copy to a wiki repository with tora.yml at its root.
+// Use a Linux agent with the verified Tora CLI on PATH.
+pipeline {
+    agent { label 'linux' }
+    options {
+        timeout(time: 15, unit: 'MINUTES')
+        disableConcurrentBuilds()
+    }
+    stages {
+        stage('Check wiki') {
+            steps {
+                sh 'tora --version'
+                sh 'tora check'
+            }
+        }
+        stage('Build static site') {
+            steps {
+                sh 'tora build'
+                sh 'test -s dist/index.html'
+                archiveArtifacts artifacts: 'dist/**', excludes: 'dist/.tora-output',
+                    followSymlinks: false, fingerprint: true, onlyIfSuccessful: true
+            }
+        }
+    }
+}

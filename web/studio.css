@@ -1,0 +1,391 @@
+/* A workspace lives on this device. Keep the project tree and editor
+   mounted while the owner browses their other wikis. */
+body:has(#studio-shelf:not([hidden])) > :is(header, #workspace) {
+  display: none;
+}
+#studio-shelf {
+  overflow: auto;
+  height: 100%;
+  background: var(--paper);
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.shelf-bar {
+  display: flex;
+  align-items: center;
+  min-height: var(--head);
+  padding-inline: max(44px, (100% - 1376px) / 2);
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+#studio-brand {
+  padding: 0;
+  color: var(--ink);
+  font-weight: 700;
+  background: none;
+}
+.shelf-bar > span {
+  line-height: 20px;
+  font-size: 16px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+.shelf-bar > a + span + a {
+  margin-left: auto;
+  font-size: 13px;
+}
+.shelf-bar [data-icon] {
+  display: inline-flex;
+}
+.shelf-body {
+  width: min(760px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: 24px;
+}
+.shelf-body h1,
+.shelf-body h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 680;
+  letter-spacing: -0.04em;
+}
+#studio-recent {
+  margin-bottom: 24px;
+}
+#studio-recent h2 {
+  margin-bottom: 8px;
+}
+#wiki-list {
+  margin: 0 -4px;
+  padding: 4px;
+  max-height: min(28dvh, 260px);
+  overflow: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+#wiki-list li,
+#wiki-list button:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#wiki-list li + li {
+  margin-top: 4px;
+}
+#wiki-list button:first-child {
+  justify-content: start;
+  flex: 1;
+  text-align: left;
+  padding: 8px;
+}
+#wiki-list button:first-child span {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+#wiki-list strong {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+#wiki-list button[aria-current],
+#wiki-list button[aria-current] strong {
+  color: var(--tone);
+}
+#wiki-list button[aria-current] {
+  background: var(--tint);
+}
+#wiki-list small {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+#wiki-list button:last-child:hover {
+  color: var(--alert);
+}
+#studio-create fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+#studio-create legend,
+.studio-fields label {
+  padding: 0;
+  margin: 0;
+  font-weight: 580;
+  font-size: 13px;
+}
+#studio-templates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+#studio-templates label {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+#studio-templates label:hover {
+  background: var(--side);
+}
+#studio-templates label:has(:checked) {
+  background: var(--tint);
+}
+#studio-templates label:has(:focus-visible) {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+#studio-templates input {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  top: 12px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--tone);
+  cursor: pointer;
+  outline: none;
+}
+#studio-templates svg {
+  color: var(--muted);
+  width: 20px;
+  height: 20px;
+  margin-bottom: 4px;
+}
+#studio-templates label:has(:checked) :is(svg, strong) {
+  color: var(--tone);
+}
+#studio-templates strong {
+  font-size: 15px;
+  font-weight: 620;
+}
+#studio-templates small {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+#studio-templates label:has(input[value=interactive]) {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-right: 40px;
+  column-gap: 8px;
+  align-items: center;
+}
+#studio-templates label:has(input[value=interactive]) svg {
+  grid-row: span 2;
+  margin-bottom: 0;
+}
+#studio-templates input[value=interactive] {
+  top: calc(50% - 8px);
+}
+.studio-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px auto;
+  align-items: end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.studio-fields label {
+  gap: 4px;
+}
+.studio-fields :is(input, select, button) {
+  height: 42px;
+  border-radius: 8px;
+}
+.studio-fields :is(input, select) {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 8px 11px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  font-size: 14px;
+}
+.studio-fields button {
+  padding-inline: 16px;
+}
+.studio-note,
+#studio-progress,
+#studio-error {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.studio-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+}
+.studio-note svg {
+  margin-top: 3px;
+}
+#studio-progress:not(:empty),
+#studio-error:not(:empty) {
+  margin-top: 16px;
+}
+#studio-error {
+  color: var(--alert);
+}
+#delete-wiki strong {
+  overflow-wrap: anywhere;
+}
+#delete-wiki .actions {
+  margin-top: 16px;
+}
+#confirm-delete-wiki {
+  background: #ad3728;
+}
+#choose-wiki {
+  min-width: 0;
+  margin-left: 4px;
+}
+#choose-wiki span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#choose-wiki svg:last-child {
+  width: 14px;
+}
+#export-wiki {
+  min-height: 34px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 550;
+  padding-inline: 11px;
+}
+#export-wiki:active:not(:disabled) {
+  color: var(--tone);
+  background: var(--tint);
+}
+@media (any-pointer: coarse) {
+  #export-wiki {
+    min-height: 36px;
+  }
+}
+@media (max-width: 1120px) {
+  .shelf-bar {
+    padding-inline: 30px;
+  }
+}
+@media (max-width: 940px) {
+  #choose-wiki span,
+  #choose-wiki svg:last-child,
+  #export-wiki span {
+    display: none;
+  }
+  #export-wiki {
+    padding-inline: 7px;
+    border: 0;
+  }
+  #choose-wiki {
+    margin: 0;
+    min-width: 32px;
+  }
+}
+@media (max-width: 780px) {
+  .shelf-bar {
+    padding-inline: 18px;
+    gap: 8px;
+  }
+  .shelf-bar .tora-wordmark {
+    height: 26px;
+  }
+  .shelf-bar > span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .shelf-body {
+    width: calc(100% - 36px);
+  }
+  .shelf-body h1,
+  .shelf-body h2 {
+    font-size: 21px;
+  }
+  #wiki-list button:first-child span {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  #wiki-list strong {
+    max-width: 100%;
+  }
+  #wiki-list small {
+    margin: 0;
+    white-space: normal;
+  }
+  #studio-templates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #studio-templates svg {
+    width: 18px;
+    height: 18px;
+  }
+  #studio-templates strong {
+    font-size: 14px;
+  }
+  .studio-fields {
+    grid-template-columns: minmax(0, 1fr) 105px;
+  }
+  .studio-fields :is(input, select) {
+    font-size: 16px;
+  }
+  .studio-fields button {
+    grid-column: 1/-1;
+  }
+  .studio-note {
+    font-size: 12px;
+  }
+}
+@media (max-width: 389px) {
+  body:has(#studio-shelf) .identity .tora-wordmark {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .shelf-bar > span {
+    display: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #studio-create,
+  #studio-recent,
+  #studio-error:not(:empty) {
+    animation: enter var(--motion);
+  }
+  #studio-templates label {
+    transition: background-color var(--fast), translate var(--motion);
+  }
+  #studio-templates :is(svg, strong),
+  #wiki-list strong {
+    transition: color var(--fast);
+  }
+  @media (hover: hover) {
+    #studio-templates label:hover {
+      translate: 0 -2px;
+    }
+    #studio-templates label:active {
+      translate: 0;
+    }
+  }
+}

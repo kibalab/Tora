@@ -1,0 +1,26 @@
+name: Bug report
+description: Report unexpected behavior in a build, document or application.
+body:
+  - type: markdown
+    attributes:
+      value: "Use [private reporting](https://github.com/kibalab/Tora/security/advisories/new) for security issues. Remove confidential material."
+  - type: input
+    id: environment
+    attributes:
+      label: Tora version and environment
+      placeholder: "0.15.0, Windows x64, Reader"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and a minimal example
+      description: Use sample content and include relevant Markdown, configuration or commands.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+    validations:
+      required: true

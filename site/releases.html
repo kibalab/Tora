@@ -1,0 +1,39 @@
+<div class="page-title">
+  <h1>{{releases}}</h1>
+  <a class="more" href="https://github.com/kibalab/Tora/releases">GitHub Releases {{icon.right}}</a>
+</div>
+<article class="release" id="v{{version}}">
+  <h2>v{{version}} <span>Public Beta</span></h2>
+  <div>
+    <p>{{beta}}</p>
+    <div class="artifacts">
+      <a href="{{downloads}}">{{icon.download}}<span><strong>Reader · Editor · Server</strong>{{apps}}</span>{{icon.right}}</a>
+      <a href="https://github.com/kibalab/Tora/releases/tag/v{{version}}">{{icon.file}}<span><strong>CLI · VS Code</strong>{{archives}}</span>{{icon.right}}</a>
+    </div>
+    <div class="links">
+      <a href="{{docs}}cli/#install">{{installCli}}</a>
+      <a href="{{docs}}vscode/#install">{{installVsix}}</a>
+      <a href="{{docs}}apps/#reader">{{reader}}</a>
+    </div>
+  </div>
+</article>
+<article class="release" id="v0.14.0">
+  <h2>v0.14.0</h2>
+  <div>
+    <h3>{{layoutTitle}}</h3>
+    <p>{{layoutSummary}}</p>
+    <a class="more" href="{{docs}}pages/#directory">{{migrate}}{{icon.right}}</a>
+  </div>
+</article>
+<article class="release" id="v0.13.0">
+  <h2>v0.13.0</h2>
+  <div>
+    <h3>{{interactiveTitle}}</h3>
+    <p>{{interactiveSummary}}</p>
+    <div class="links">
+      <a href="{{docs}}components/">{{components}}</a>
+      <a href="{{docs}}translating/">{{translations}}</a>
+      <a href="https://github.com/kibalab/Tora/blob/v{{version}}/CHANGELOG.md">{{changelog}}</a>
+    </div>
+  </div>
+</article>

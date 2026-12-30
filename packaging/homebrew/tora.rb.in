@@ -1,0 +1,29 @@
+class Tora < Formula
+  desc "Build searchable documentation sites and offline help from Markdown"
+  homepage "https://tora.kiba.red/"
+  version "$version"
+  license "MIT"
+
+  on_macos do
+    url "$macos_url"
+    sha256 "$macos_hash"
+    depends_on arch: :arm64
+  end
+
+  on_linux do
+    url "$linux_url"
+    sha256 "$linux_hash"
+    depends_on arch: :x86_64
+  end
+
+  def install
+    bin.install "tora"
+    pkgshare.install "LICENSES", "LICENSE.txt", "NOTICE.md"
+  end
+
+  test do
+    assert_equal "Tora #{version}", shell_output("#{bin}/tora --version").strip
+    system bin/"tora", "create", "manual", "--yes"
+    system bin/"tora", "check", "manual"
+  end
+end

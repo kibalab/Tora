@@ -1,0 +1,31 @@
+<link rel="stylesheet" href="/site/components.css">
+<link rel="stylesheet" href="/site/api-demo.css">
+<script type="module" src="/site/examples.js"></script>
+<div class="page-title">
+  <h1>{{showcase}}</h1>
+  <nav class="links" aria-label="{{examples}}"><a href="#projection">{{projectionTitle}}</a><a href="#api">{{apiTitle}}</a><a href="#more">{{more}}</a></nav>
+</div>
+<article id="projection" class="demo">
+  <div>
+    <h2>{{projectionTitle}}</h2>
+    <p>{{projectionLong}}</p>
+    <a class="more" href="{{docs}}components/#projection">{{source}}{{icon.right}}</a>
+  </div>
+  <div class="prose">{{projection}}</div>
+</article>
+<article id="api" class="demo">
+  <div>
+    <h2>{{apiTitle}}</h2>
+    <p>{{apiLong}}</p>
+    <a class="more" href="{{docs}}api-demo/#spec">{{source}}{{icon.right}}</a>
+  </div>
+  <div class="prose">{{api}}</div>
+</article>
+<section id="more" class="examples">
+  <h2>{{more}}</h2>
+  <div class="directory">
+    <a href="{{docs}}choices/?os=windows&amp;cpu=arm64#installer">{{icon.download}}<span><strong>{{conditional}}</strong>{{choiceShort}}</span>{{icon.right}}</a>
+    <a href="{{docs}}diagrams/#flowchart">{{icon.diagram}}<span><strong>{{flowTitle}}</strong>{{flowShort}}</span>{{icon.right}}</a>
+    <a href="{{docs}}extensions/#catalog">{{icon.toc}}<span><strong>{{catalogTitle}}</strong>{{catalogShort}}</span>{{icon.right}}</a>
+  </div>
+</section>

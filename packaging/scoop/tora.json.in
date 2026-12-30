@@ -1,0 +1,13 @@
+{
+    "version": "$version",
+    "description": "Build searchable documentation sites and offline help from Markdown",
+    "homepage": "https://tora.kiba.red/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "$windows_url",
+            "hash": "$windows_hash"
+        }
+    },
+    "bin": "tora.exe"
+}

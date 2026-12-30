@@ -1,0 +1,41 @@
+Tora Server v{{version}} · Windows x64 / Linux x64
+
+ZIP 전체를 빈 폴더에 풀고 이 폴더에서 아래 명령을 실행하세요.
+
+위키 만들기
+  Windows는 tora.exe, Linux는 tora를 사용합니다. Linux에서는 chmod +x ./tora 를 먼저 실행하세요.
+  실행 파일이 있는 폴더를 PATH에 추가한 다음 작업할 폴더에서 실행하세요.
+  tora create manual --yes
+  tora edit manual
+
+  문서를 저장하고 Ctrl+C로 편집기를 종료하면 다음 명령으로 정적 사이트를 만들 수 있습니다.
+  tora check manual
+  tora build manual
+
+  원본은 manual 폴더에, 완성된 사이트는 manual/dist 폴더에 있습니다.
+  https://tora.kiba.red/docs/publish/#web
+
+정적 서버 실행
+Windows PowerShell
+  .\tora-server.exe
+
+Linux (glibc 2.34 이상)
+  chmod +x ./tora-server
+  ./tora-server
+
+기본 주소는 http://127.0.0.1:8080/ 입니다. Ctrl+C로 종료합니다.
+dist에 있는 Tora 안내서를 읽으며 /studio/에서 브라우저용 편집기를 열 수 있습니다.
+웹 편집기는 현재 브라우저에 자동 저장합니다. 다른 기기에서 열거나 브라우저 데이터를 지우기 전에 프로젝트 ZIP을 내려받아 보관하세요.
+
+내 문서를 제공하려면 웹용으로 빌드한 출력 폴더를 --root로 지정하세요.
+소스 프로젝트 또는 개인 파일이 있는 폴더를 지정하지 마세요.
+  ./tora-server --root ./my-site
+  ./tora-server --root ./my-site --studio ./studio
+
+--root를 지정하면 추가 경로는 명시한 경우에만 열립니다.
+외부 배포 예시
+  ./tora-server --root ./my-site --studio ./studio --bind 0.0.0.0:8080
+
+HTTPS는 앞단의 프록시에서 설정하세요. 서버에는 문서 쓰기 API가 없습니다.
+다른 터미널에서 --healthcheck로 상태를 확인할 수 있습니다. 전체 옵션은 --help를 참고하세요.
+제3자 소프트웨어 고지는 LICENSES 폴더에서 확인할 수 있습니다.

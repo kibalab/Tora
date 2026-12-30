@@ -1,0 +1,29 @@
+[package]
+name = "tora-studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "tora-studio-build"
+path = "src/build.rs"
+
+[dependencies]
+tora-core = { path = "../core" }
+tora-editor-core = { path = "../editor" }
+serde_json = { version = "1", features = ["preserve_order"] }
+regex = "1"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tempfile = "3"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+base64 = "0.22"
+sha2 = "0.10"
+tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }

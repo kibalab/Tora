@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:site_name" content="Tora">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">{{metadata}}</script>
+  <link rel="icon" href="/site/tora.svg">
+  <script src="/site/appearance.js"></script>
+  <link rel="stylesheet" href="/site/site.css">
+  <script defer src="/site/site.js"></script>
+</head>
+<body data-page="{{page}}">
+  <a class="skip" href="#main">{{skip}}</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{{base}}" data-nav aria-label="Tora">{{logo}}</a>
+      <nav aria-label="{{navigation}}">
+        <a href="{{docs}}">{{guide}}</a>
+        <a href="{{base}}showcase/" data-nav>{{showcase}}</a>
+        <a href="{{base}}releases/" data-nav>{{releases}}</a>
+        <a href="{{downloads}}">{{download}}</a>
+      </nav>
+      <div class="tools">
+        <details>
+          <summary aria-label="{{language}}" title="{{language}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18M12 3c5 4 5 14 0 18"/></svg>
+            <span>{{lang}}</span>{{icon.down}}
+          </summary>
+          <div class="menu languages">{{languages}}</div>
+        </details>
+        <details hidden data-themes>
+          <summary aria-label="{{theme}}" title="{{theme}}">{{icon.system}}</summary>
+          <div class="menu">
+            <button data-mode="system">{{icon.system}}{{system}}</button>
+            <button data-mode="light">{{icon.light}}{{light}}</button>
+            <button data-mode="dark">{{icon.dark}}{{dark}}</button>
+          </div>
+        </details>
+        <a class="studio" href="/studio/">{{icon.edit}}{{studio}}</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    {{body}}
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="{{base}}">Tora <span>v{{version}}</span></a>
+      <a href="https://github.com/kibalab/Tora">GitHub</a>
+      <a href="https://github.com/kibalab/Tora/issues">{{issues}}</a>
+    </div>
+  </footer>
+</body>
+</html>

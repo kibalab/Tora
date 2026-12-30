@@ -1,0 +1,24 @@
+openapi: 3.1.0
+info:
+  title: 메모 예제
+  version: "2.0"
+paths:
+  /projects/{id}:
+    get:
+      operationId: getProject
+      summary: 프로젝트 이름과 남은 작업 수를 가져옵니다.
+      parameters:
+        - name: id
+          in: path
+          description: 프로젝트 식별자
+          required: true
+          schema: { type: string }
+          example: demo
+      responses:
+        "200":
+          description: 프로젝트를 찾았습니다.
+          content:
+            application/json:
+              example: { name: demo, pending: 2 }
+        "404":
+          description: 등록되지 않은 프로젝트입니다.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다운로드 · Tora v{{version}}</title>
+<meta name="description" content="Tora Reader, Editor, Server를 다운로드하고 오프라인으로 문서를 읽고 편집하거나 웹에 배포하세요.">
+<style>{{css}}</style><script defer src="downloads.js"></script></head>
+<body>
+<header><nav>
+  <a class="brand" href="/" data-home>{{wordmark}}</a>
+  <a href="/docs/" data-guide><span data-text="guide">사용 안내서</span></a>
+  <a href="/studio/"><span data-text="editor">웹 편집기</span></a>
+  <div class="languages" hidden>
+    <a lang="ko" href="?lang=ko" aria-label="한국어">KO</a>
+    <a lang="en" href="?lang=en" aria-label="English">EN</a>
+    <a lang="ja" href="?lang=ja" aria-label="日本語">JA</a>
+  </div>
+</nav></header>
+<main>
+  <div class="heading"><h1><span data-text="title">다운로드</span></h1><span>v{{version}}</span></div>
+  {{packages}}
+  <section class="tools">
+    <h2 data-text="tools">개발 도구</h2>
+    <div class="tool-links">
+      <a href="https://github.com/kibalab/Tora/releases/download/v{{version}}/Tora-CLI-{{version}}-windows-x64.zip">CLI · Windows x64</a>
+      <a href="https://github.com/kibalab/Tora/releases/download/v{{version}}/Tora-CLI-{{version}}-linux-x64.zip">CLI · Linux x64</a>
+      <a href="https://github.com/kibalab/Tora/releases/download/v{{version}}/Tora-CLI-{{version}}-macos-arm64.zip">CLI · macOS arm64</a>
+      <a href="https://github.com/kibalab/Tora/releases/download/v{{version}}/tora-{{version}}.vsix">VS Code · VSIX</a>
+    </div>
+    <a href="https://github.com/kibalab/Tora/releases/tag/v{{version}}" data-text="release">Linux·macOS 앱과 전체 파일 및 체크섬</a>
+  </section>
+  <aside>
+    <h2><span data-text="setup">실행하기 전에</span></h2>
+    <p><span data-text="unpack">ZIP을 새 폴더에 모두 풀고 실행하세요. 리더와 에디터는 GPU로 화면을 그리며 오프라인에서 사용할 수 있습니다.</span></p>
+    <p><span data-text="hashes">Windows용 Tora 실행 파일은 코드 서명이 없습니다. SHA-256으로 내려받은 파일이 배포본과 일치하는지 확인할 수 있습니다.</span></p>
+    <a href="SHA256SUMS.txt" download><span data-text="checksum">체크섬 목록</span></a>
+  </aside>
+</main>
+</body></html>

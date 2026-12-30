@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: Notes
+  version: "1.0"
+paths:
+  /projects/{project}/notes:
+    parameters:
+      - name: project
+        in: path
+        description: Name of the project that will receive the note
+        required: true
+        schema: { type: string, example: capture }
+    post:
+      operationId: addNote
+      summary: Add a note to a project
+      parameters:
+        - name: notify
+          in: query
+          description: Notify the team
+          schema: { type: boolean, default: false }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              title: Check the shooting location
+              tags: [fieldwork, photography]
+      responses:
+        "201":
+          description: Note added.
+          content:
+            application/json:
+              example: { id: 42, title: Check the shooting location }
+        "404":
+          description: Project not found.
+          content:
+            application/json:
+              example: { error: project_not_found }
+        "422":
+          description: Enter a title for the note.
+          content:
+            application/json:
+              example: { error: title_required }

@@ -1,0 +1,173 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  linux:
+    name: Rust, WebAssembly, Chromium and Docker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check workspace version and release tag
+        id: version
+        shell: bash
+        run: |
+          version=$(cargo metadata --manifest-path native/Cargo.toml --locked --no-deps --format-version 1 |
+            jq -er '[.packages[].version] | unique | select(length == 1) | .[0]')
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ $GITHUB_REF_TYPE == tag && $GITHUB_REF_NAME != "v$version" ]]; then
+            echo "::error::Release tag must match workspace version v$version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: cargo fmt --manifest-path native/Cargo.toml --all --check
+      - name: Run the verified Docker build and test the self-hosted server
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          docker build --target server-artifact --output type=local,dest=test-results/linux-rust .
+          docker build --target artifacts --output type=local,dest=test-results/packages .
+          docker build --target standalone --build-arg REVISION="$GITHUB_SHA" --tag tora:verified .
+          docker run --rm --network none tora:verified --probe --revision "$GITHUB_SHA"
+          cd "test-results/packages/$VERSION"
+          sha256sum --strict --check SHA256SUMS
+          unzip -p "Tora-CLI-$VERSION-linux-x64.zip" tora | cmp - ../../linux-rust/tora
+          cp "Tora-CLI-$VERSION-linux-x64.zip" ../../linux-rust/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-rust
+          path: test-results/linux-rust/
+          if-no-files-found: error
+          retention-days: 2
+      - name: Export the tested image for the tag workflow
+        if: github.event_name == 'push' && github.ref_type == 'tag' && vars.TORA_PUBLISH_GHCR == 'true'
+        shell: bash
+        run: docker save tora:verified | gzip > test-results/standalone.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref_type == 'tag' && vars.TORA_PUBLISH_GHCR == 'true'
+        with:
+          name: standalone
+          path: test-results/standalone.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  windows:
+    name: Windows apps, server bundle, VSIX and offline guides
+    needs: linux
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-rust
+          path: test-results/linux-rust
+      - name: Verify native packages without an interactive desktop
+        shell: pwsh
+        run: ./scripts/release-native.ps1 -UseLinuxArtifacts -Headless
+      - name: Include the verified Linux CLI
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.linux.outputs.version }}
+        run: |
+          Copy-Item -LiteralPath "test-results/linux-rust/Tora-CLI-$env:VERSION-linux-x64.zip" -Destination "test-results/releases/$env:VERSION/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-windows
+          path: test-results/releases/${{ needs.linux.outputs.version }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  desktop:
+    name: Desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Linux display and test dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev libxkbcommon-dev \
+            libx11-dev libxrandr2 libxi6 libxcursor1 libxkbcommon-x11-0 libxinerama1 \
+            fonts-noto-cjk fonts-dejavu-core xvfb xauth libgl1-mesa-dri libgl1 libegl1
+      - name: Test and package Reader and Editor
+        shell: bash
+        run: |
+          if [[ $RUNNER_OS == Linux ]]; then
+            LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a bash scripts/portable-desktop.sh --smoke
+          else
+            bash scripts/portable-desktop.sh --cli
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-${{ runner.os }}
+          path: test-results/portable/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  bundle:
+    name: Verify and assemble release assets
+    needs: [linux, windows, desktop]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: packages-*
+          path: test-results
+      - name: Verify archives, run the packaged Linux server and generate SHA256SUMS
+        env:
+          VERSION: ${{ needs.linux.outputs.version }}
+        run: bash scripts/ci-assets.sh "$VERSION"
+      - name: Generate and checksum the package manager manifests
+        shell: bash
+        env:
+          VERSION: ${{ needs.linux.outputs.version }}
+        run: |
+          python3 scripts/ci-packages.py "$VERSION"
+          ruby -c test-results/package-manifests/homebrew/Formula/tora.rb
+          cd test-results/release-assets
+          file="Tora-Package-Manifests-$VERSION.zip"
+          cp "../package-manifests/$file" .
+          sha256sum "$file" >> SHA256SUMS
+          sha256sum --strict --check SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: test-results/release-assets/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

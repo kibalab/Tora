@@ -1,0 +1,44 @@
+version: 1
+needs: [compute, draw]
+title: { ko: 회전과 투영, en: Rotation and projection, ja: 回転と投影 }
+fields:
+  angle:
+    type: range
+    label: { ko: 회전각, en: Rotation, ja: 回転角 }
+    value: 30
+    min: 0
+    max: 360
+    unit: °
+  opacity:
+    type: range
+    label: { ko: 불투명도, en: Opacity, ja: 不透明度 }
+    value: 100
+    min: 0
+    max: 100
+    unit: "%"
+  wire:
+    type: toggle
+    label: { ko: 윤곽선만, en: Wireframe, ja: ワイヤーフレーム }
+    value: false
+  formula:
+    type: program
+    label: { ko: 수식, en: Expression, ja: 式 }
+    value: angle pi * 180 / sin
+outputs:
+  radians:
+    label: { ko: 라디안, en: Radians, ja: ラジアン }
+    expr: angle pi * 180 /
+actions:
+  - label: + 15°
+    set: { angle: { expr: "angle 15 + 360 %" } }
+scene:
+  items:
+    - { kind: line, x: 24, y: 206, x2: 456, y2: 206, color: "#8993a4" }
+    - { kind: circle, x: "angle 1.2 * 24 +", y: 206, r: 5 }
+  mesh:
+    color: "#278078"
+    angle: angle
+    opacity: opacity 100 /
+    wireframe: wire
+    vertices: [[0,1.2,0], [-1,-0.65,-0.9], [1,-0.65,-0.9], [1,-0.65,0.9], [-1,-0.65,0.9]]
+    faces: [[0,1,2], [0,2,3], [0,3,4], [0,4,1], [1,2,3], [1,3,4]]

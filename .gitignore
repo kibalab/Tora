@@ -1,0 +1,16 @@
+node_modules/
+native/target/
+native/release/
+native/.staging/
+native/desktop/gen/
+native/desktop/.frontend/
+lib/
+dist/
+test-results/
+*.log
+.env
+.env.*
+.DS_Store
+.cache/
+coverage/
+*.tgz

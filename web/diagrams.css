@@ -1,0 +1,391 @@
+/* Diagram colors are local to the figure, including its full-screen view. */
+.kd-diagram,
+.kd-canvas-dialog {
+  --md-wire: color-mix(in srgb, var(--sub) 78%, var(--bg));
+  --md-border: color-mix(in srgb, var(--sub) 42%, var(--bg));
+  --md-gold: light-dark(#aa6b16, #efb763);
+  --md-green: light-dark(#117e73, #71d8c5);
+  --md-1: var(--tone);
+  --md-2: var(--md-green);
+  --md-3: light-dark(#9665ca, #c79fee);
+  --md-4: light-dark(#d38a2d, #f8be79);
+  --md-5: light-dark(#ce5974, #fc95a6);
+  --md-6: light-dark(#4386a6, #83cce5);
+  --md-7: light-dark(#7a9134, #b7cf68);
+  --md-8: light-dark(#737795, #b6bbdc);
+}
+.md-svg {
+  display: block;
+  font-family: inherit;
+  letter-spacing: 0;
+  text-rendering: geometricPrecision;
+  fill: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  margin: auto;
+  height: auto;
+  max-width: 100%;
+  width: auto;
+}
+.md-svg .md-slice {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.md-svg .md-bold {
+  font-weight: 620;
+}
+.md-svg .md-text {
+  fill: var(--ink);
+}
+.md-svg .md-accent {
+  fill: var(--tone);
+}
+.md-svg .md-muted {
+  fill: var(--sub);
+}
+.md-svg .md-node,
+.md-svg .md-subtle,
+.md-svg .md-hollow {
+  fill: var(--bg);
+  stroke: var(--md-border);
+  stroke-width: 1.25;
+}
+.md-svg .md-subtle {
+  fill: var(--soft);
+  stroke: var(--line);
+}
+.md-svg .md-panel {
+  fill: color-mix(in srgb, var(--tone) 3%, transparent);
+  stroke: var(--md-border);
+  stroke-dasharray: 4 4;
+}
+.md-svg .md-primary {
+  fill: var(--tint);
+  stroke: color-mix(in srgb, var(--tone) 70%, var(--bg));
+  stroke-width: 1.35;
+}
+.md-svg .md-note {
+  fill: color-mix(in srgb, var(--md-gold) 10%, var(--bg));
+  stroke: color-mix(in srgb, var(--md-gold) 70%, var(--bg));
+  stroke-width: 1.25;
+}
+.md-svg .md-mint {
+  fill: color-mix(in srgb, var(--md-green) 9%, var(--bg));
+  stroke: color-mix(in srgb, var(--md-green) 72%, var(--bg));
+  stroke-width: 1.25;
+}
+.md-svg .md-line,
+.md-svg .md-rule,
+.md-svg .md-rim,
+.md-svg .md-ring {
+  fill: none;
+  stroke: var(--md-wire);
+  stroke-width: 1.55;
+}
+.md-svg .md-rule {
+  stroke: var(--md-border);
+  stroke-width: 1;
+}
+.md-svg .md-rim {
+  stroke: var(--md-green);
+  stroke-width: 1;
+}
+.md-svg .md-ring {
+  stroke: var(--tone);
+  stroke-width: 1;
+}
+.md-svg .md-dashed {
+  stroke-dasharray: 5 5;
+}
+.md-svg .md-heavy {
+  stroke-width: 3;
+}
+.md-svg .md-tip {
+  fill: var(--md-wire);
+}
+.md-svg .md-hollow {
+  stroke: var(--md-wire);
+}
+.md-svg .md-mask {
+  fill: var(--bg);
+  stroke: none;
+}
+.md-svg .md-fill {
+  fill: var(--tone);
+}
+.md-svg .md-series-1 {
+  fill: var(--md-1);
+}
+.md-svg .md-track-1 {
+  stroke: var(--md-1);
+}
+.md-svg .md-series-2 {
+  fill: var(--md-2);
+}
+.md-svg .md-track-2 {
+  stroke: var(--md-2);
+}
+.md-svg .md-series-3 {
+  fill: var(--md-3);
+}
+.md-svg .md-track-3 {
+  stroke: var(--md-3);
+}
+.md-svg .md-series-4 {
+  fill: var(--md-4);
+}
+.md-svg .md-track-4 {
+  stroke: var(--md-4);
+}
+.md-svg .md-series-5 {
+  fill: var(--md-5);
+}
+.md-svg .md-track-5 {
+  stroke: var(--md-5);
+}
+.md-svg .md-series-6 {
+  fill: var(--md-6);
+}
+.md-svg .md-track-6 {
+  stroke: var(--md-6);
+}
+.md-svg .md-series-7 {
+  fill: var(--md-7);
+}
+.md-svg .md-track-7 {
+  stroke: var(--md-7);
+}
+.md-svg .md-series-8 {
+  fill: var(--md-8);
+}
+.md-svg .md-track-8 {
+  stroke: var(--md-8);
+}
+.prose .kd-diagram {
+  position: relative;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.kd-diagram figcaption,
+.kd-canvas-dialog header {
+  display: flex;
+  align-items: center;
+  min-height: 45px;
+  gap: 9px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 5px 12px 5px 15px;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px 10px 0 0;
+}
+.kd-diagram figcaption > svg {
+  color: var(--tone);
+  flex: none;
+}
+.kd-diagram figcaption > span,
+.kd-canvas-dialog header strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kd-diagram figcaption {
+  padding-right: 85px;
+}
+.kd-diagram:has(.md-show-code:lang(ko)) figcaption {
+  padding-right: 65px;
+}
+.kd-diagram-pane {
+  max-height: min(70dvh, 780px);
+  overflow: auto;
+  border-radius: 0 0 10px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-border) transparent;
+}
+.kd-diagram-pane:focus-visible {
+  outline-offset: -3px;
+}
+.kd-diagram-pane .md-svg {
+  width: var(--md-width);
+  min-width: calc(var(--md-width) * 0.83);
+}
+.prose .kd-diagram details.kd-diagram-source {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.kd-diagram-source > summary {
+  position: absolute;
+  right: 9px;
+  top: 5px;
+  padding: 0 8px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8125rem;
+  color: var(--sub);
+  font-weight: 500;
+  border-radius: 6px;
+  list-style: none;
+}
+.kd-diagram-source > summary::-webkit-details-marker {
+  display: none;
+}
+.kd-diagram-source > summary::before {
+  content: '';
+  height: 17px;
+  width: 1px;
+  background: var(--line);
+  position: absolute;
+  left: -5px;
+}
+.kd-diagram-source:not([open]) .md-show-diagram,
+.kd-diagram-source[open] .md-show-code,
+.kd-diagram-source[open] + .kd-diagram-pane,
+.kd-diagram:has(.kd-diagram-source[open]) [data-diagram-expand] {
+  display: none;
+}
+.kd-diagram-source > summary:hover,
+.kd-diagram button:hover,
+.kd-canvas-dialog button:hover {
+  color: var(--tone);
+  background: var(--tint);
+}
+.kd-diagram-source :is(.kd-code, pre) {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 9px 9px;
+}
+.kd-diagram-source .kd-code-bar {
+  border-radius: 0;
+}
+.kd-diagram [data-diagram-expand],
+.kd-canvas-dialog button {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  min-width: 34px;
+  color: var(--sub);
+  border-radius: 6px;
+}
+.kd-diagram-error {
+  background: var(--soft);
+  border-radius: 6px;
+  margin: 12px 0;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+.kd-canvas-dialog {
+  width: calc(100% - 48px);
+  height: calc(100dvh - 48px);
+  max-width: none;
+  max-height: none;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+}
+.kd-canvas-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.kd-canvas-dialog::backdrop {
+  background: #08112070;
+}
+html:has(.kd-canvas-dialog[open]) {
+  overflow: hidden;
+}
+.kd-canvas-dialog header {
+  gap: 2px;
+  min-height: 54px;
+}
+.kd-canvas-dialog header strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kd-canvas-dialog output {
+  min-width: 48px;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--sub);
+}
+.kd-canvas-dialog button:disabled {
+  opacity: 0.4;
+}
+.kd-canvas-dialog button {
+  font-size: 21px;
+  font-weight: 400;
+}
+.kd-canvas-dialog button:nth-last-child(2) {
+  font-size: 13px;
+  font-weight: 550;
+  padding-inline: 8px;
+}
+.kd-canvas-dialog .md-viewport {
+  overflow: auto;
+  display: flex;
+  flex: 1;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+.kd-canvas-dialog .md-viewport:active {
+  cursor: grabbing;
+}
+.md-viewport .md-svg {
+  width: var(--md-zoom);
+  min-width: 0;
+  max-width: none;
+  user-select: none;
+}
+@media (max-width: 650px) {
+  .kd-canvas-dialog {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .kd-canvas-dialog header {
+    padding-inline: 12px 5px;
+  }
+  .kd-diagram figcaption {
+    padding-left: 10px;
+    gap: 6px;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kd-canvas-dialog[open] {
+    animation: kd-enter var(--kd-motion) var(--kd-ease);
+  }
+  .kd-canvas-dialog[open]::backdrop {
+    animation: kd-fade var(--kd-motion) ease-out;
+  }
+}
+@media print {
+  .kd-diagram {
+    break-inside: avoid;
+  }
+  .kd-diagram-source,
+  .kd-diagram [data-diagram-expand],
+  .kd-canvas-dialog {
+    display: none !important;
+  }
+  .kd-diagram .kd-diagram-pane {
+    display: block !important;
+    max-height: none;
+    overflow: visible;
+  }
+  .kd-diagram-pane .md-svg {
+    min-width: 0;
+    max-height: 80vh;
+    max-width: 100%;
+  }
+}

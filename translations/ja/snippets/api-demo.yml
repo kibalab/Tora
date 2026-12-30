@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: メモ
+  version: "1.0"
+paths:
+  /projects/{project}/notes:
+    parameters:
+      - name: project
+        in: path
+        description: メモを追加するプロジェクトの名前
+        required: true
+        schema: { type: string, example: capture }
+    post:
+      operationId: addNote
+      summary: プロジェクトにメモを追加
+      parameters:
+        - name: notify
+          in: query
+          description: チームに通知する
+          schema: { type: boolean, default: false }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              title: 撮影場所を確認
+              tags: [現場, 写真]
+      responses:
+        "201":
+          description: メモを追加しました。
+          content:
+            application/json:
+              example: { id: 42, title: 撮影場所を確認 }
+        "404":
+          description: プロジェクトが見つかりません。
+          content:
+            application/json:
+              example: { error: project_not_found }
+        "422":
+          description: メモのタイトルを入力してください。
+          content:
+            application/json:
+              example: { error: title_required }

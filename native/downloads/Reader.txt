@@ -1,0 +1,19 @@
+Tora Reader v{{version}} · Windows x64
+
+1. ZIP 전체를 빈 폴더에 풀어 주세요.
+2. Windows에서 tora-reader.exe를 실행하세요.
+3. Reader는 실행 파일 옆의 docs 폴더만 읽습니다. 바로가기의 시작 위치나 실행 인수로 문서 위치를 바꿀 수 없습니다.
+
+설명서 만들기
+  docs/index.md를 UTF-8로 편집하세요. 다른 페이지와 그림도 docs 안에 넣고 상대 경로로 연결하세요.
+  기존 Tora 프로젝트를 사용하려면 새 Reader 사본에서 기본 예제인 docs/index.md를 지우고
+  빈 docs 폴더에 프로젝트 ZIP의 내용을 풀어 docs/tora.yml과 docs/docs/index.md가 되도록 하세요.
+  작성한 파일을 저장한 뒤 Reader에서 F5를 눌러 다시 읽으세요.
+
+설명서 배포하기
+  docs에 공개할 파일만 있는지 확인한 뒤 tora-reader.exe, docs, LICENSES가 있는 폴더 전체를 압축하세요.
+  업데이트할 때는 새 ZIP을 별도 폴더에 풀고 기존 설명서를 옮겨 예제 파일이 내 문서를 덮어쓰지 않도록 하세요.
+
+리더에서 원본 파일을 편집하지 않습니다.
+문서 처리 엔진과 화면은 실행 파일에 포함되어 있습니다.
+제3자 소프트웨어 고지는 LICENSES 폴더에서 확인할 수 있습니다.

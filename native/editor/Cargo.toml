@@ -1,0 +1,25 @@
+[package]
+name = "tora-editor-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+tora-core = { path = "../core" }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+serde_yaml_ng = "0.10"
+icu_locale_core = { version = "2", features = ["alloc"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tempfile = "3"
+same-file = "1"
+percent-encoding = "2"
+pulldown-cmark = { version = "0.13", default-features = false }
+[target.'cfg(windows)'.dependencies]
+winapi-util = "0.1"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

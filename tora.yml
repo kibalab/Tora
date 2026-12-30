@@ -1,0 +1,45 @@
+schema: 1
+id: tora-guide
+title: Tora
+logo: tora
+url: https://tora.kiba.red/docs/
+docsLabel: { ko: 사용 안내서, en: User guide, ja: ユーザーガイド }
+description: Tora(Toramaki)는 Markdown으로 검색 가능한 정적 사이트와 오프라인 도움말을 만드는 위키 엔진입니다.
+locale: ko
+components:
+  unity-inspector:
+    manifest: components/inspector.yml
+    permissions: [source, compute, tutorial]
+  projection:
+    manifest: components/experiment.yml
+    permissions: [compute, draw]
+locales:
+  ko: { label: 한국어, prefix: "" }
+  en: { label: English, prefix: en }
+  ja: { label: 日本語, prefix: ja }
+edition: "0.15.0"
+editions:
+  # Keep the browser records from this guide's previously unnamed edition.
+  "0.15.0": { label: v0.15.0, prefix: "", storageId: current }
+aliases:
+  - [설치, 시작하기, quickstart, installation, getting started, インストール, はじめに]
+  - [도움말, help, 오프라인, offline, ヘルプ, オフライン]
+  - [버전, 판, edition, version, バージョン, 版]
+axes:
+  os:
+    label: 운영체제
+    labels: { en: Operating system, ja: OS }
+    scope: page
+    default: windows
+    options:
+      windows: { label: Windows }
+      macos: { label: macOS }
+  cpu:
+    label: 아키텍처
+    labels: { en: Architecture, ja: アーキテクチャ }
+    scope: block
+    dependsOn: [os]
+    options:
+      x64: { label: x64, when: { os: windows } }
+      arm64: { label: ARM64, when: { os: windows } }
+      universal: { label: Universal, when: { os: macos } }

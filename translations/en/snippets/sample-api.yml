@@ -1,0 +1,24 @@
+openapi: 3.1.0
+info:
+  title: Notes example
+  version: "2.0"
+paths:
+  /projects/{id}:
+    get:
+      operationId: getProject
+      summary: Get the project name and the number of remaining tasks.
+      parameters:
+        - name: id
+          in: path
+          description: Project ID
+          required: true
+          schema: { type: string }
+          example: demo
+      responses:
+        "200":
+          description: Project found.
+          content:
+            application/json:
+              example: { name: demo, pending: 2 }
+        "404":
+          description: This project is not registered.

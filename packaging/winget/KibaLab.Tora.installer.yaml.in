@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+PackageIdentifier: KibaLab.Tora
+PackageVersion: $version
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: tora.exe
+  PortableCommandAlias: tora
+Commands:
+- tora
+Installers:
+- Architecture: x64
+  InstallerUrl: $windows_url
+  InstallerSha256: $windows_sha256
+ManifestType: installer
+ManifestVersion: 1.10.0

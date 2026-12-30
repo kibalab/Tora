@@ -1,0 +1,106 @@
+/* Only the embedded draft omits site chrome. The article and controls
+   retain the site's own fonts, spacing, theme and responsive styles. */
+.kd-mast,
+.kd-layout > .kd-rail,
+.kd-layout > .kd-toc,
+.kd-adjacent,
+.kd-edit,
+.kd-skip {
+  display: none !important;
+}
+html:root {
+  --kd-head: 0px;
+  --kd-gutter: clamp(18px, 5vw, 40px);
+}
+body .kd-layout[class] {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--kd-page) + 2 * var(--kd-gutter));
+  margin-inline: auto;
+  padding: 0 var(--kd-gutter) 50px;
+}
+#kd-main {
+  padding-top: 30px;
+}
+.kd-page-head {
+  animation: none !important;
+}
+/* Only the editing surface gets interactive source blocks. The preview
+   keeps the same reader layout, links and keyboard navigation. */
+html:not([data-tora-live]) .tora-extra,
+.tora-editing {
+  display: none !important;
+}
+[data-tora-live] [data-tora-block] {
+  cursor: text;
+  outline-offset: 5px;
+}
+[data-tora-live] [data-tora-block]:is(:hover, :focus-visible) {
+  outline: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  border-radius: 4px;
+}
+[data-tora-live] .tora-extra {
+  background: transparent;
+  border: 0;
+  color: var(--sub);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 12px 15px 0;
+  padding: 5px 0;
+}
+[data-tora-live] .tora-extra:hover {
+  color: var(--tone);
+}
+.tora-inline {
+  display: block;
+  width: 100%;
+  resize: none;
+  border: none;
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+  caret-color: var(--tone);
+  outline: 1.5px solid var(--tone) !important;
+  outline-offset: 6px;
+  padding: 0;
+  margin-block: 1.25em;
+  font: inherit;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.tora-inline:not([data-kind='p'],[data-kind^='h']) {
+  font: 14px/1.8 var(--kd-mono);
+}
+.tora-pending {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-tora-live] .tora-extra {
+    transition: color 130ms ease-out;
+  }
+  [data-tora-live] [data-tora-block] {
+    transition: outline-color .14s, color .14s;
+  }
+  .tora-inline {
+    animation: focus-block .14s ease-out;
+  }
+  @keyframes focus-block {
+    from {
+      outline-offset: 10px;
+      opacity: .8;
+    }
+  }
+}
+@media (max-width: 480px) {
+  #kd-main {
+    padding-top: 22px;
+  }
+  .tora-inline:not([data-kind='p'],[data-kind^='h']) {
+    font-size: 16px;
+  }
+}

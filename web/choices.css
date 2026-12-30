@@ -1,0 +1,96 @@
+.kd-resolved .kd-fallback {
+  display: none;
+}
+.kd-fallback {
+  display: block;
+  color: var(--tone);
+  margin-top: 1rem;
+}
+.kd-variants {
+  margin: 12px 0;
+}
+[data-control]:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+[data-control] span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+  margin-right: 4px;
+}
+[data-control] button {
+  cursor: pointer;
+  background: transparent;
+  color: var(--sub);
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 500;
+}
+[data-control] button:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+[data-control] [aria-pressed='true'] {
+  color: var(--tone);
+  background: var(--tint);
+  font-weight: 650;
+}
+[data-control] button:focus-visible {
+  outline-offset: -2px;
+}
+[data-control] [role='alert'] {
+  width: 100%;
+  color: var(--ink);
+}
+#kd-main > [data-control]:not([hidden]) {
+  margin: 16px 0 0;
+  background: var(--soft);
+  padding: 4px 8px 4px 12px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  gap: 4px;
+}
+#kd-main > [data-control] button {
+  padding: 6px 8px;
+  min-height: 32px;
+  border: 0;
+}
+#kd-main > [data-control] button:hover {
+  background: var(--bg);
+}
+#kd-main > [data-control] [aria-pressed='true'] {
+  background: var(--bg);
+  font-weight: 700;
+  color: var(--tone);
+}
+#kd-main [data-control] button:active {
+  background: var(--kd-press);
+}
+@media (max-width: 480px) {
+  [data-control] button {
+    padding: 7px 9px;
+  }
+  #kd-main > [data-control]:not([hidden]) {
+    padding-inline: 8px 4px;
+  }
+}
+@media (pointer: coarse), (max-width: 780px) {
+  [data-control] button,
+  #kd-main > [data-control] button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media print {
+  [data-control] {
+    display: none !important;
+  }
+}

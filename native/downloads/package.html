@@ -1,0 +1,13 @@
+<article data-sha256="{{hash}}">
+    <div class="icon">{{icon}}</div>
+    <section>
+      <h2>Tora {{product}}</h2>
+      <p><span data-text="{{id}}">{{description}}</span></p>
+      <p class="platform">{{platform}} · ZIP · {{size}} MiB</p>
+      <details>
+        <summary>SHA-256</summary>
+        <div class="hash"><code>{{wrappedHash}}</code><button type="button" hidden aria-live="polite"><span data-text="copy">복사</span></button></div>
+      </details>
+    </section>
+    <a class="download" href="{{filename}}" download>{{downloadIcon}}<span data-text="download">다운로드</span><span class="sr"> Tora {{product}}</span></a>
+  </article>

@@ -1,0 +1,13 @@
+version: 1
+target: inspector.setup
+needs: [source, compute, tutorial]
+title: { ko: 프레임 설정, en: Frame settings, ja: フレーム設定 }
+outputs:
+  pixels:
+    label: { ko: 프레임당 픽셀, en: Pixels per frame, ja: ピクセル数 }
+    expr: width height *
+actions:
+  - label: 1920 × 1080
+    set: { width: 1920, height: 1080 }
+  - label: 1280 × 720
+    set: { width: 1280, height: 720 }

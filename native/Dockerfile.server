@@ -1,0 +1,12 @@
+# Build from the native/ context. Export the ELF binary with --output type=local.
+FROM rust:slim-bookworm@sha256:47145dcd375f5f2a29b245a79009b5a341c6001cf42e9bff5f5e5ab9f4abf16a AS server-build
+WORKDIR /work
+ENV RUSTFLAGS="--remap-path-prefix=/usr/local/cargo=deps --remap-path-prefix=/work=."
+COPY . .
+RUN cargo fetch --locked --target x86_64-unknown-linux-gnu
+RUN --network=none cargo test --release --locked --offline --target x86_64-unknown-linux-gnu -p tora-server \
+ && cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -p tora-server \
+ && ./target/x86_64-unknown-linux-gnu/release/tora-server --version
+
+FROM scratch AS server-artifact
+COPY --from=server-build /work/target/x86_64-unknown-linux-gnu/release/tora-server /tora-server
