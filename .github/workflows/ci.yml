@@ -80,11 +80,12 @@ jobs:
         id: build
         shell: pwsh
         run: |
-          ./scripts/release-native.ps1 -Headless -Stage Build
+          $PSNativeCommandUseErrorActionPreference = $true
           $workspace = cargo metadata --manifest-path native/Cargo.toml --locked --no-deps --format-version 1 | ConvertFrom-Json
           $version = ($workspace.packages | Where-Object name -eq 'tora-cli').version
           if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
           "version=$version" >> $env:GITHUB_OUTPUT
+          ./scripts/release-native.ps1 -Headless -Stage Build
       - name: Wait for this run's verified Linux binaries
         timeout-minutes: 50
         shell: pwsh

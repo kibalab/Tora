@@ -89,6 +89,14 @@ try {
     cargo test --manifest-path $manifest -p tora-studio --release --locked --test downloads -- --ignored --nocapture
     Write-Host "Verified $dest (interactive OpenGL checks: $(!$Headless))"
 } finally {
-    foreach ($key in $previous.Keys) { [Environment]::SetEnvironmentVariable($key, $previous[$key]) }
+    foreach ($key in $previous.Keys) {
+        # PowerShell can coerce a missing value to an empty string. Cargo
+        # rejects an empty CARGO_TARGET_DIR on the next invocation.
+        if ($null -eq $previous[$key]) {
+            Remove-Item -LiteralPath "Env:$key" -ErrorAction SilentlyContinue
+        } else {
+            [Environment]::SetEnvironmentVariable($key, $previous[$key])
+        }
+    }
     Pop-Location
 }
